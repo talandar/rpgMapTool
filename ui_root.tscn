@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dwngfvpagomke"]
+
+[ext_resource type="Texture2D" uid="uid://dwfa3invjaexr" path="res://data/mapFullRivers_trimmed.png" id="1_78erl"]
+[ext_resource type="Script" uid="uid://jdsf7h35cyw" path="res://ui_root.gd" id="1_fuknw"]
+[ext_resource type="Script" uid="uid://b5puit812kf8n" path="res://zoomScrollCamera.gd" id="3_3w3s3"]
+[ext_resource type="PackedScene" uid="uid://m3rkxfjgbupq" path="res://scale_bar.tscn" id="4_2apv3"]
+
+[node name="Control" type="Node2D" unique_id=493047518]
+script = ExtResource("1_fuknw")
+
+[node name="MapTextureRect" type="TextureRect" parent="." unique_id=1490645815]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+offset_left = -405.0
+offset_top = -262.0
+offset_right = 1643.0
+offset_bottom = 1786.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_78erl")
+stretch_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1148347398]
+anchor_mode = 0
+script = ExtResource("3_3w3s3")
+
+[node name="UIMarginContainer" type="MarginContainer" parent="Camera2D" unique_id=769193242]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 270.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/UIMarginContainer" unique_id=408170261]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="Button" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=459468665]
+layout_mode = 2
+text = "Add City
+"
+
+[node name="Button2" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=189628687]
+layout_mode = 2
+text = "Map Settings"
+
+[node name="ScaleBar" parent="Camera2D/UIMarginContainer" unique_id=1887668724 instance=ExtResource("4_2apv3")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
