@@ -20,4 +20,5 @@ func _ready() -> void:
 	
 func rescale(newScale: float):
 	mapScaleBar.setScale(map_x,mapSizeMiles, newScale)
-	$MapTextureRect/TextureButton.scale = Vector2(1/newScale, 1/newScale)
+	#set inverse scale for all icons
+	#$MapTextureRect/TextureButton.scale = Vector2(1/newScale, 1/newScale)
