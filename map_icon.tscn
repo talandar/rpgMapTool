@@ -6,10 +6,8 @@
 
 [node name="MapIcon" type="TextureButton" unique_id=2120279188]
 texture_filter = 3
-offset_left = 714.0
-offset_top = 480.0
-offset_right = 744.0
-offset_bottom = 510.0
+offset_right = 30.0
+offset_bottom = 30.0
 texture_normal = ExtResource("1_mtp8k")
 stretch_mode = 0
 script = ExtResource("2_dxwkh")
@@ -22,10 +20,11 @@ layout_mode = 1
 offset_left = 30.0
 offset_top = 30.0
 offset_right = 280.0
-offset_bottom = 137.0
+offset_bottom = 66.0
 
 [node name="MarginContainer" type="MarginContainer" parent="DetailsPanel" unique_id=271096079]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
@@ -33,6 +32,7 @@ theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="DetailsPanel/MarginContainer" unique_id=1328407305]
 layout_mode = 2
+size_flags_vertical = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DetailsPanel/MarginContainer/VBoxContainer" unique_id=675623720]
 layout_mode = 2
@@ -54,6 +54,7 @@ texture_normal = ExtResource("3_pkucn")
 
 [node name="DescriptionText" type="RichTextLabel" parent="DetailsPanel/MarginContainer/VBoxContainer" unique_id=1802780765]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 14
@@ -63,6 +64,7 @@ fit_content = true
 
 [node name="LinkButton" type="LinkButton" parent="DetailsPanel/MarginContainer/VBoxContainer" unique_id=1052895646]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "Link To Wiki"
 uri = "https://arstechnica.com/civis/"

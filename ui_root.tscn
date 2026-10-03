@@ -25,12 +25,13 @@ stretch_mode = 4
 
 [node name="MapIcon" parent="MapTextureRect" unique_id=2120279188 instance=ExtResource("3_omih6")]
 layout_mode = 0
-offset_left = 574.0
-offset_top = 452.0
-offset_right = 604.0
-offset_bottom = 482.0
+offset_left = 652.0
+offset_top = 424.0
+offset_right = 682.0
+offset_bottom = 454.0
 buttonTex = ExtResource("4_omih6")
 markerName = "Postbox"
+description = "asdf"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1148347398]
 anchor_mode = 0

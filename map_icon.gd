@@ -37,8 +37,9 @@ func _ready() -> void:
 
 
 func _on_pressed() -> void:
-	popupOpened.emit(self)
-	detailsPanel.visible=true
+	if description or linkDest:
+		popupOpened.emit(self)
+		detailsPanel.visible=true
 	
 
 func _on_close_button_pressed() -> void:
