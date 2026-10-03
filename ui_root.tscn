@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dwfa3invjaexr" path="res://data/mapFullRivers_trimmed.png" id="1_78erl"]
 [ext_resource type="Script" uid="uid://jdsf7h35cyw" path="res://ui_root.gd" id="1_fuknw"]
 [ext_resource type="Script" uid="uid://b5puit812kf8n" path="res://zoomScrollCamera.gd" id="3_3w3s3"]
+[ext_resource type="Texture2D" uid="uid://bwd4ey6euyey2" path="res://assets/map_icons/farm.svg" id="3_sif21"]
 [ext_resource type="PackedScene" uid="uid://m3rkxfjgbupq" path="res://scale_bar.tscn" id="4_2apv3"]
 
 [node name="Control" type="Node2D" unique_id=493047518]
@@ -10,15 +11,26 @@ script = ExtResource("1_fuknw")
 
 [node name="MapTextureRect" type="TextureRect" parent="." unique_id=1490645815]
 unique_name_in_owner = true
+texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
-offset_left = -405.0
-offset_top = -262.0
-offset_right = 1643.0
-offset_bottom = 1786.0
+offset_left = -386.0
+offset_top = -219.0
+offset_right = 1662.0
+offset_bottom = 1829.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("1_78erl")
 stretch_mode = 4
+
+[node name="TextureButton" type="TextureButton" parent="MapTextureRect" unique_id=185065562]
+layout_mode = 1
+offset_right = 30.0
+offset_bottom = 30.0
+texture_normal = ExtResource("3_sif21")
+texture_pressed = ExtResource("3_sif21")
+texture_hover = ExtResource("3_sif21")
+texture_disabled = ExtResource("3_sif21")
+texture_focused = ExtResource("3_sif21")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1148347398]
 anchor_mode = 0
