@@ -17,8 +17,6 @@ signal scale_changed(scale:float)
 func _ready() -> void:
 	call_deferred("_update_ui_size")
 	get_tree().root.size_changed.connect(_update_ui_size)
-	#ui.size = DisplayServer.window_get_size(0)
-	pass # Replace with function body.
 
 func _update_ui_size():
 	ui.size = get_viewport().get_visible_rect().size

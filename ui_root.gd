@@ -6,15 +6,17 @@ extends Node2D
 @onready var camera: ZoomScrollCamera = $Camera2D
 
 
-#TODO read from image
-const map_x = 2048
-const map_y = 2048
+var map_x: int
+var map_y: int
 
-var mapSizeMiles = 500
+var mapSizeMiles:int = 500
 
 
 func _ready() -> void:
+	map_x = int(mapTextureRect.size.x)
+	map_y = int(mapTextureRect.size.y)
 	camera.scale_changed.connect(rescale)
+	rescale(camera.zoom_level)
 	
 func rescale(newScale: float):
 	mapScaleBar.setScale(map_x,mapSizeMiles, newScale)
