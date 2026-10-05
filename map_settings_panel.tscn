@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cdscne1mtw4uq"]
+
+[ext_resource type="Texture2D" uid="uid://bfkiay4m47csa" path="res://assets/map_icons/cross.svg" id="1_dfaom"]
+
+[node name="MapSettingsPanel" type="PanelContainer" unique_id=166781649]
+offset_right = 351.0
+offset_bottom = 266.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1730476535]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2145132209]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=782195358]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=41954770]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings"
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1922549861]
+layout_mode = 2
+texture_normal = ExtResource("1_dfaom")

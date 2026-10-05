@@ -13,9 +13,8 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-func setScale(mapWidthPixels: int, mapWidthMiles: int, zoomFactor: float):
-	print("zoom factor: ",zoomFactor)
-	var milesPerPixelUnscaled: float = float(mapWidthMiles)/float(mapWidthPixels)
+func setScale(zoomFactor: float):
+	var milesPerPixelUnscaled: float = float(MapConfig.mapMilesX)/float(MapConfig.mapPixelsX)
 	var milesPerPixelScaled = milesPerPixelUnscaled / zoomFactor #This might need to be divided by
 	
 	var scaleDividerMiles = PIXELS_PER_BAR * milesPerPixelScaled
@@ -23,4 +22,3 @@ func setScale(mapWidthPixels: int, mapWidthMiles: int, zoomFactor: float):
 	labelTwo.text = "%d" % (2*scaleDividerMiles)
 	labelThree.text = "%d" % (3*scaleDividerMiles)
 	labelFour.text = "%d" % (4*scaleDividerMiles)
-	print(scale)

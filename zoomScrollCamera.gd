@@ -1,7 +1,5 @@
 class_name ZoomScrollCamera extends Camera2D
 
-@export var min_zoom := 0.25
-@export var max_zoom := 4
 @export var zoom_factor := 0.1
 @export var zoom_duration := 0.2
 var zoom_level: float = 1
@@ -50,19 +48,13 @@ func _unhandled_input(event):
 		
 func set_zoom_level(level: float, mouse_world_position = self.get_global_mouse_position()):
 	var old_zoom_level = zoom_level
-	zoom_level = clampf(level, min_zoom, max_zoom)
+	if MapConfig.logCurrentZoom:
+		print("new zoom setting: ",zoom_level)
+	zoom_level = clampf(level, MapConfig.minZoom, MapConfig.maxZoom)
 	var direction = (mouse_world_position - self.global_position)
 	var new_position = self.global_position + direction - ((direction) / (zoom_level/old_zoom_level))
 	
 	self.zoom = Vector2(zoom_level, zoom_level)
-	print(self.zoom)
 	self.ui.scale = Vector2(1/zoom_level, 1/zoom_level)
 	self.global_position = new_position
 	scale_changed.emit(zoom_level)
-	
-	
-func center_on_mouse_pos(loc: Vector2):
-	print("in location:", loc)
-	var tween = get_tree().create_tween()
-	var center_dest = Vector2(loc.x - (0.5*ui.size.x) - ui.position.x, loc.y - (0.5*ui.size.y))/zoom + position
-	tween.tween_property(self, "global_position", center_dest, zoom_duration)

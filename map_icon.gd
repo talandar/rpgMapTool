@@ -16,6 +16,9 @@ class_name MapIcon extends TextureButton
 @export var linkText: String = "View in Wiki"
 @export var linkDest: String
 
+@export var minZoomVisizble: float = 0
+@export var maxZoomVisible: float = 10000000
+
 @onready var titleLabel: Label = %TitleLabel
 @onready var descriptionTextBox: RichTextLabel = %DescriptionText
 @onready var linkButton: LinkButton = %LinkButton

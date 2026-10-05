@@ -62,7 +62,7 @@ size_flags_vertical = 0
 
 [node name="Button" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=459468665]
 layout_mode = 2
-text = "Add City
+text = "Add Marker
 "
 
 [node name="Button2" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=189628687]

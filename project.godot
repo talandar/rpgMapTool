@@ -15,6 +15,14 @@ run/main_scene="res://ui_root.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+MapConfig="*uid://dj2213todbivr"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/csv-data-importer/plugin.cfg")
+
 [input]
 
 zoom_in={
