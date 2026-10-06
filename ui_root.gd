@@ -22,10 +22,12 @@ func rescale(newScale: float):
 		icon.scale = Vector2(1/newScale, 1/newScale)
 
 func load_data():
+	_clearMap()
 	var data_dict: Dictionary = {}
 	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.READ)
 	if data_file:
 		var raw_data = data_file.get_as_text()
+		data_file.close()
 		var parsed = JSON.parse_string(raw_data)
 		if parsed:
 			data_dict = parsed
@@ -38,6 +40,31 @@ func load_data():
 		var marker: MapIcon = mapIconScene.instantiate()
 		marker.from_dict(marker_entry)
 		mapTextureRect.add_child(marker)
+		markers.append(marker)
 	
 func save_data():
-	pass
+	var data_dict: Dictionary = {}
+	var data_marker_entries: Array = []
+	for m: MapIcon in markers:
+		var thisMarkerData: Dictionary = m.to_dict()
+		data_marker_entries.append(thisMarkerData)
+	data_dict["MARKERS"] = data_marker_entries
+	
+	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.WRITE)
+	var serialized = JSON.stringify(data_dict,"  ",true)
+	data_file.store_string(serialized)
+	data_file.close()
+	
+func _clearMap():
+	for icon: MapIcon in markers:
+		icon.queue_free()
+	markers = []
+
+
+func _on_save_button_pressed() -> void:
+	save_data()
+
+
+func _on_load_button_pressed() -> void:
+	#TODO: verify load is wanted (will discard unsaved!)
+	load_data()
