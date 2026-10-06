@@ -1,18 +1,19 @@
 [remap]
 
-importer="com.timothyqiu.godot-csv-importer"
-type="Resource"
+importer="csv_translation"
+type="Translation"
 uid="uid://bj3dh3qa70i2d"
-path="res://.godot/imported/MarkerDefs.csv-5de536897b43a4e8a8ec9b55163b6c07.res"
 
 [deps]
 
+files=["res://data/MarkerDefs.marker icon.translation"]
+
 source_file="res://data/MarkerDefs.csv"
-dest_files=["res://.godot/imported/MarkerDefs.csv-5de536897b43a4e8a8ec9b55163b6c07.res"]
+dest_files=["res://data/MarkerDefs.marker icon.translation"]
 
 [params]
 
+compress=1
 delimiter=0
-headers=true
-detect_numbers=false
-force_float=true
+unescape_keys=false
+unescape_translations=true

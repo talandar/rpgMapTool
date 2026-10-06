@@ -69,5 +69,82 @@ layout_mode = 2
 text = "Link To Wiki"
 uri = "https://arstechnica.com/civis/"
 
+[node name="EditPanel" type="PanelContainer" parent="." unique_id=1273996937]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 280.0
+offset_bottom = 66.0
+
+[node name="MarginContainer" type="MarginContainer" parent="EditPanel" unique_id=1899877199]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EditPanel/MarginContainer" unique_id=492971928]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TypeOption" type="OptionButton" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1849716937]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=27067720]
+layout_mode = 2
+
+[node name="TitleEditLabel" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=51843445]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Label"
+
+[node name="LineEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=584876430]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="TextureButton" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1584134610]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("3_pkucn")
+
+[node name="DescriptionTextEdit" type="TextEdit" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1035255729]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Description Text"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1854586522]
+layout_mode = 2
+
+[node name="TitleEditLabel" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=815597457]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Link Label"
+
+[node name="LineEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=202436449]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "View In Wiki"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=2108221635]
+layout_mode = 2
+
+[node name="TitleEditLabel" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=811740640]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Link Destination"
+
+[node name="LineEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=844911322]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="pressed" from="DetailsPanel/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="EditPanel/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
