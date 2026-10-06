@@ -3,9 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dwfa3invjaexr" path="res://data/mapFullRivers_trimmed.png" id="1_78erl"]
 [ext_resource type="Script" uid="uid://jdsf7h35cyw" path="res://ui_root.gd" id="1_fuknw"]
 [ext_resource type="Script" uid="uid://b5puit812kf8n" path="res://zoomScrollCamera.gd" id="3_3w3s3"]
-[ext_resource type="PackedScene" uid="uid://mlhgnfmbc01n" path="res://map_icon.tscn" id="3_omih6"]
 [ext_resource type="PackedScene" uid="uid://m3rkxfjgbupq" path="res://scale_bar.tscn" id="4_2apv3"]
-[ext_resource type="Texture2D" uid="uid://do7upuvd1e7i8" path="res://assets/map_icons/post.svg" id="4_omih6"]
 
 [node name="Control" type="Node2D" unique_id=493047518]
 script = ExtResource("1_fuknw")
@@ -22,16 +20,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("1_78erl")
 stretch_mode = 4
-
-[node name="MapIcon" parent="MapTextureRect" unique_id=2120279188 instance=ExtResource("3_omih6")]
-layout_mode = 0
-offset_left = 652.0
-offset_top = 424.0
-offset_right = 682.0
-offset_bottom = 454.0
-buttonTex = ExtResource("4_omih6")
-markerName = "Postbox"
-description = "asdf"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1148347398]
 anchor_mode = 0
@@ -67,7 +55,7 @@ text = "Add Marker
 
 [node name="Button2" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=189628687]
 layout_mode = 2
-text = "Map Settings"
+text = "Save Map"
 
 [node name="ScaleBar" parent="Camera2D/UIMarginContainer" unique_id=1887668724 instance=ExtResource("4_2apv3")]
 unique_name_in_owner = true

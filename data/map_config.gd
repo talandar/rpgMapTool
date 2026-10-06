@@ -29,7 +29,7 @@ var mapPixelsY: int
 var mapMilesY: int
 
 var mapMarkerTypes: Array[MarkerDefinition] = []
-
+var mapTypeDict: Dictionary[String, MarkerDefinition] = {}
 
 func _ready() -> void:
 	mapPixelsX = int(mapPicture.get_size().x)
@@ -45,5 +45,5 @@ func _ready() -> void:
 			def.icon = load("res://assets/map_icons/%s" % markerRecord["marker icon"])
 			def.typeName = markerRecord["Marker Type Name"]
 			mapMarkerTypes.append(def)
-			#TODO, maybe, zoom config
+			mapTypeDict[def.typeName] = def
 			

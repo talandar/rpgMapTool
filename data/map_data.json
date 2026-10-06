@@ -1,0 +1,15 @@
+{
+	"MARKERS": [
+		{
+			"type": "Camp",
+			"location_x": 100,
+			"location_y": 140,
+			"label": "Test Camp",
+			"description": "This is a test description for a camp.  Maybe it's long-ish?",
+			"link_text": "Show in Wiki",
+			"link_dest": "https://docs.godotengine.org/en/stable/classes/class_fileaccess.html",
+			"min_zoom": 0,
+			"max_zoom": 500,
+		}
+	]
+}
