@@ -16,9 +16,25 @@ var _buttonTex: Texture2D:
 		texture_disabled = value
 		texture_focused = value
 		
-@export var markerName: String
+@export var markerName: String:
+	set(value):
+		markerName = value
+		if is_node_ready():
+			titleLabel.text = markerName
+			var oldCaretPos: int = titleLabelEditLine.caret_column
+			titleLabelEditLine.text = markerName
+			titleLabelEditLine.caret_column = oldCaretPos
 
-@export var description: String
+@export var description: String:
+	set(value):
+		description = value
+		if is_node_ready():
+			descriptionTextBox.text = description
+			var oldCaretCol: int = descriptionEditText.get_caret_column()
+			var oldCaretLine: int = descriptionEditText.get_caret_line()
+			descriptionEditText.text = description
+			descriptionEditText.set_caret_line(oldCaretLine)
+			descriptionEditText.set_caret_column(oldCaretCol)
 
 @export var linkText: String = "View in Wiki"
 @export var linkDest: String
@@ -43,17 +59,18 @@ var _buttonTex: Texture2D:
 @onready var linkDestEditLine: LineEdit = %LinkDestEdit
 #and so on
 
-
-var _inEditMode: bool
-
 signal popupOpened(mapIcon: MapIcon)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	tooltip_text = markerName
 	titleLabel.text = markerName
+	titleLabelEditLine.text = markerName
+	
 	descriptionTextBox.text = description
 	descriptionTextBox.visible = description.length()>0
+	descriptionEditText.text = description
+	
 	linkButton.uri = linkDest
 	linkButton.text = linkText
 	linkButton.visible = linkDest.length()>0
@@ -61,12 +78,15 @@ func _ready() -> void:
 	editPanel.visible=false
 	MapConfig.changeEditMode.connect(_changeEditMode)
 	
-	for type: MarkerDefinition in MapConfig.mapMarkerTypes:
-		print(type)
+	titleLabelEditLine.text_changed.connect(func(newVal): markerName = newVal)
+	descriptionEditText.text_changed.connect(func(): description = descriptionEditText.text)
+	
+	for inputType: MarkerDefinition in MapConfig.mapMarkerTypes:
+		print(inputType)
 		
 	
 
-func from_dict(data: Dictionary, editMode: bool):
+func from_dict(data: Dictionary):
 	markerName = data.get("label","UNKNOWN")
 	description = data.get("description","")
 	linkDest = data.get("link_dest","")
@@ -75,7 +95,6 @@ func from_dict(data: Dictionary, editMode: bool):
 	maxZoomVisible = data.get("max_zoom",99999999)
 	position = Vector2(data.get("location_x", 0), data.get("location_y", 0))
 	type = data.get("type")
-	_inEditMode = editMode
 	
 func to_dict() -> Dictionary:
 	var dict: Dictionary = {
@@ -93,7 +112,7 @@ func to_dict() -> Dictionary:
 
 func _on_pressed() -> void:
 	popupOpened.emit(self)
-	if _inEditMode:
+	if MapConfig.editMode:
 		editPanel.visible = true
 	else:
 		detailsPanel.visible = true
@@ -101,9 +120,9 @@ func _on_pressed() -> void:
 
 func _on_close_button_pressed() -> void:
 	detailsPanel.visible = false
+	editPanel.visible = false
 	
 func _changeEditMode(canEdit: bool):
-	_inEditMode = canEdit
 	if canEdit and detailsPanel.visible:
 		detailsPanel.visible = false
 		editPanel.visible = true

@@ -62,6 +62,10 @@ layout_mode = 2
 text = "(Re)Load Data File (Discard Changes)"
 autowrap_mode = 2
 
+[node name="EditModeToggleButton" type="CheckButton" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=1768293651]
+layout_mode = 2
+text = "Edit Mode"
+
 [node name="ScaleBar" parent="Camera2D/UIMarginContainer" unique_id=1887668724 instance=ExtResource("4_2apv3")]
 unique_name_in_owner = true
 layout_mode = 2
@@ -70,3 +74,4 @@ size_flags_vertical = 8
 
 [connection signal="pressed" from="Camera2D/UIMarginContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="Camera2D/UIMarginContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="toggled" from="Camera2D/UIMarginContainer/VBoxContainer/EditModeToggleButton" to="." method="_on_edit_mode_toggle_button_toggled"]

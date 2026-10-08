@@ -120,6 +120,8 @@ custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_vertical = 3
 placeholder_text = "Description Text"
+wrap_mode = 1
+caret_multiple = false
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1854586522]
 layout_mode = 2

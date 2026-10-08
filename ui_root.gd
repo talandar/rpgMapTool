@@ -6,7 +6,7 @@ extends Node2D
 @onready var camera: ZoomScrollCamera = $Camera2D
 
 
-var inEditMode: bool = true
+var inEditMode: bool = false
 
 
 var mapIconScene: PackedScene = preload("res://map_icon.tscn")
@@ -42,7 +42,7 @@ func load_data():
 	for marker_entry: Dictionary in data_marker_entries:
 		print(marker_entry)
 		var marker: MapIcon = mapIconScene.instantiate()
-		marker.from_dict(marker_entry, inEditMode)
+		marker.from_dict(marker_entry)
 		mapTextureRect.add_child(marker)
 		markers.append(marker)
 	
@@ -72,3 +72,7 @@ func _on_save_button_pressed() -> void:
 func _on_load_button_pressed() -> void:
 	#TODO: verify load is wanted (will discard unsaved!)
 	load_data()
+
+
+func _on_edit_mode_toggle_button_toggled(toggled_on: bool) -> void:
+	MapConfig.editMode = toggled_on

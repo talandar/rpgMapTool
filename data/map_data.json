@@ -1,15 +1,15 @@
 {
   "MARKERS": [
-    {
-      "description": "This is a test description for a camp.  Maybe it's long-ish?",
-      "label": "Test Camp",
-      "link_dest": "https://docs.godotengine.org/en/stable/classes/class_fileaccess.html",
-      "link_text": "Show in Wiki",
-      "location_x": 100.0,
-      "location_y": 140.0,
-      "max_zoom": 500.0,
-      "min_zoom": 0.0,
-      "type": "Camp"
-    }
+	{
+	  "description": "This is a test description for a camp.  Maybe it's long-ish?",
+	  "label": "abcdwdf",
+	  "link_dest": "https://docs.godotengine.org/en/stable/classes/class_fileaccess.html",
+	  "link_text": "Show in Wiki",
+	  "location_x": 100.0,
+	  "location_y": 140.0,
+	  "max_zoom": 500.0,
+	  "min_zoom": 0.0,
+	  "type": "Camp"
+	}
   ]
 }
