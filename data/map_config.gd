@@ -31,6 +31,14 @@ var mapMilesY: int
 var mapMarkerTypes: Array[MarkerDefinition] = []
 var mapTypeDict: Dictionary[String, MarkerDefinition] = {}
 
+var editMode: bool = true:
+	set(value):
+		editMode = value
+		changeEditMode.emit(value)
+
+
+signal changeEditMode(newMode: bool)
+
 func _ready() -> void:
 	mapPixelsX = int(mapPicture.get_size().x)
 	mapPixelsY = int(mapPicture.get_size().y)

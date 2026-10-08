@@ -90,19 +90,17 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="TypeOption" type="OptionButton" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1849716937]
-layout_mode = 2
-
 [node name="HBoxContainer" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=27067720]
 layout_mode = 2
 
-[node name="TitleEditLabel" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=51843445]
+[node name="TitleEditLabe" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=51843445]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 18
-text = "Label"
+text = "Label:"
 
-[node name="LineEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=584876430]
+[node name="TitleLineEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=584876430]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -112,7 +110,12 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 texture_normal = ExtResource("3_pkucn")
 
+[node name="TypeOption" type="OptionButton" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1849716937]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="DescriptionTextEdit" type="TextEdit" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1035255729]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_vertical = 3
@@ -121,13 +124,14 @@ placeholder_text = "Description Text"
 [node name="HBoxContainer2" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1854586522]
 layout_mode = 2
 
-[node name="TitleEditLabel" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=815597457]
+[node name="LinkTextLabel" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=815597457]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 18
-text = "Link Label"
+text = "Link Text:"
 
-[node name="LineEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=202436449]
+[node name="LinkLabelEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=202436449]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "View In Wiki"
@@ -139,9 +143,10 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 18
-text = "Link Destination"
+text = "Link Dest:"
 
-[node name="LineEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=844911322]
+[node name="LinkDestEdit" type="LineEdit" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=844911322]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 

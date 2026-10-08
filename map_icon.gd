@@ -26,11 +26,25 @@ var _buttonTex: Texture2D:
 @export var minZoomVisizble: float = 0
 @export var maxZoomVisible: float = 10000000
 
+#Display Panel Controls
+@onready var detailsPanel: PanelContainer = %DetailsPanel
+
 @onready var titleLabel: Label = %TitleLabel
 @onready var descriptionTextBox: RichTextLabel = %DescriptionText
 @onready var linkButton: LinkButton = %LinkButton
 
-@onready var detailsPanel: PanelContainer = %DetailsPanel
+#Edit Panel Controls
+@onready var editPanel: PanelContainer = %EditPanel
+
+@onready var typeDropdown: OptionButton = %TypeOption
+@onready var titleLabelEditLine: LineEdit = %TitleLineEdit
+@onready var descriptionEditText: TextEdit = %DescriptionTextEdit
+@onready var linkTextEditLine: LineEdit = %LinkLabelEdit
+@onready var linkDestEditLine: LineEdit = %LinkDestEdit
+#and so on
+
+
+var _inEditMode: bool
 
 signal popupOpened(mapIcon: MapIcon)
 
@@ -44,19 +58,15 @@ func _ready() -> void:
 	linkButton.text = linkText
 	linkButton.visible = linkDest.length()>0
 	detailsPanel.visible=false
+	editPanel.visible=false
+	MapConfig.changeEditMode.connect(_changeEditMode)
+	
+	for type: MarkerDefinition in MapConfig.mapMarkerTypes:
+		print(type)
+		
+	
 
-func from_dict(data: Dictionary):
-	"""
-	"type": "Camp",
-			"location_x": 100,
-			"location_y": 140,
-			"label": "Test Camp",
-			"description": "This is a test description for a camp.  Maybe it's long-ish?",
-			"link_text": "Show in Wiki",
-			"link_dest": "https://docs.godotengine.org/en/stable/classes/class_fileaccess.html",
-			"min_zoom": 0,
-			"max_zoom": 500,
-	"""
+func from_dict(data: Dictionary, editMode: bool):
 	markerName = data.get("label","UNKNOWN")
 	description = data.get("description","")
 	linkDest = data.get("link_dest","")
@@ -65,6 +75,7 @@ func from_dict(data: Dictionary):
 	maxZoomVisible = data.get("max_zoom",99999999)
 	position = Vector2(data.get("location_x", 0), data.get("location_y", 0))
 	type = data.get("type")
+	_inEditMode = editMode
 	
 func to_dict() -> Dictionary:
 	var dict: Dictionary = {
@@ -81,11 +92,25 @@ func to_dict() -> Dictionary:
 	return dict
 
 func _on_pressed() -> void:
-	if description or linkDest:
-		popupOpened.emit(self)
-		detailsPanel.visible=true
+	popupOpened.emit(self)
+	if _inEditMode:
+		editPanel.visible = true
+	else:
+		detailsPanel.visible = true
 	
 
 func _on_close_button_pressed() -> void:
 	detailsPanel.visible = false
 	
+func _changeEditMode(canEdit: bool):
+	_inEditMode = canEdit
+	if canEdit and detailsPanel.visible:
+		detailsPanel.visible = false
+		editPanel.visible = true
+	elif  (not canEdit) and editPanel.visible:
+		editPanel.visible=false
+		detailsPanel.visible=true
+
+	
+func zoom_changed(newZoom: float):
+	print(newZoom)
