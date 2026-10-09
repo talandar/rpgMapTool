@@ -5,8 +5,12 @@
 
 [node name="MapIcon" type="TextureButton" unique_id=2120279188]
 texture_filter = 3
-offset_right = 30.0
-offset_bottom = 30.0
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+pivot_offset = Vector2(15, 15)
+texture_normal = ExtResource("3_pkucn")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_dxwkh")

@@ -72,3 +72,11 @@ func _on_load_button_pressed() -> void:
 
 func _on_edit_mode_toggle_button_toggled(toggled_on: bool) -> void:
 	MapConfig.editMode = toggled_on
+	
+func _unhandled_input(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				print("Left button was clicked at ", event.position)
+				var mapOffset =  (event.position / camera.zoom_level) + camera.position
+				print("coords on map: ", mapOffset)
