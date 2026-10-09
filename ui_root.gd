@@ -6,9 +6,6 @@ extends Node2D
 @onready var camera: ZoomScrollCamera = $Camera2D
 
 
-var inEditMode: bool = false
-
-
 var mapIconScene: PackedScene = preload("res://map_icon.tscn")
 var markers: Array[MapIcon] = []
 
@@ -20,7 +17,6 @@ func _ready() -> void:
 	
 func rescale(newScale: float):
 	mapScaleBar.setScale(newScale)
-	#set inverse scale for all icons
 	for icon: MapIcon in markers:
 		icon.scale = Vector2(1/newScale, 1/newScale)
 		icon.zoom_changed(newScale)

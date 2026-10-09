@@ -155,3 +155,4 @@ size_flags_horizontal = 3
 [connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="pressed" from="DetailsPanel/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="pressed" from="EditPanel/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="item_selected" from="EditPanel/MarginContainer/VBoxContainer/TypeOption" to="." method="_on_type_option_item_selected"]

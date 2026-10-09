@@ -8,8 +8,8 @@
 	  "location_x": 100.0,
 	  "location_y": 140.0,
 	  "max_zoom": 500.0,
-	  "min_zoom": 0.0,
-	  "type": "Camp"
+	  "min_zoom": 0.5,
+	  "type": "Heart"
 	}
   ]
 }

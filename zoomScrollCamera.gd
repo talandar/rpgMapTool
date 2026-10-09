@@ -17,11 +17,8 @@ func _ready() -> void:
 	get_tree().root.size_changed.connect(_update_ui_size)
 
 func _update_ui_size():
-	ui.size = get_viewport().get_visible_rect().size
+	ui.set_deferred("size", get_viewport().get_visible_rect().size)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
 
 func _unhandled_input(event):
 	if event.is_action_pressed("zoom_in"):

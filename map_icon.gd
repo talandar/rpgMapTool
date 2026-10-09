@@ -5,7 +5,7 @@ class_name MapIcon extends TextureButton
 		type = value
 		var markerType: MarkerDefinition = MapConfig.mapTypeDict[value]
 		_buttonTex = markerType.icon
-		
+		updateDropdownItem()
 
 var _buttonTex: Texture2D:
 	set(value):
@@ -36,8 +36,24 @@ var _buttonTex: Texture2D:
 			descriptionEditText.set_caret_line(oldCaretLine)
 			descriptionEditText.set_caret_column(oldCaretCol)
 
-@export var linkText: String = "View in Wiki"
-@export var linkDest: String
+@export var linkText: String = "View in Wiki":
+	set(value):
+		linkText=value
+		if is_node_ready():
+			linkButton.text = linkText
+			var oldCaretPos = linkTextEditLine.caret_column
+			linkTextEditLine.text = linkText
+			linkTextEditLine.caret_column = oldCaretPos
+	
+	
+@export var linkDest: String:
+	set(value):
+		linkDest=value
+		if is_node_ready():
+			linkButton.uri = linkDest
+			var oldCaretPos = linkTextEditLine.caret_column
+			linkDestEditLine.text = linkDest
+			linkDestEditLine.caret_column = oldCaretPos
 
 @export var minZoomVisizble: float = 0
 @export var maxZoomVisible: float = 10000000
@@ -72,7 +88,10 @@ func _ready() -> void:
 	descriptionEditText.text = description
 	
 	linkButton.uri = linkDest
+	linkDestEditLine.text = linkDest
+	
 	linkButton.text = linkText
+	linkTextEditLine.text = linkText
 	linkButton.visible = linkDest.length()>0
 	detailsPanel.visible=false
 	editPanel.visible=false
@@ -80,11 +99,19 @@ func _ready() -> void:
 	
 	titleLabelEditLine.text_changed.connect(func(newVal): markerName = newVal)
 	descriptionEditText.text_changed.connect(func(): description = descriptionEditText.text)
+	linkTextEditLine.text_changed.connect(func(newVal): linkButton.text = newVal)
+	linkDestEditLine.text_changed.connect(func(newVal): linkButton.uri = newVal)
 	
 	for inputType: MarkerDefinition in MapConfig.mapMarkerTypes:
-		print(inputType)
-		
+		typeDropdown.add_icon_item(inputType.icon, inputType.typeName)
+	updateDropdownItem()
 	
+func updateDropdownItem():
+	if is_node_ready():
+		for idx:int in range(typeDropdown.item_count):
+			if typeDropdown.get_item_text(idx) == type:
+				typeDropdown.select(idx)
+				return
 
 func from_dict(data: Dictionary):
 	markerName = data.get("label","UNKNOWN")
@@ -132,4 +159,9 @@ func _changeEditMode(canEdit: bool):
 
 	
 func zoom_changed(newZoom: float):
+	visible = newZoom >= minZoomVisizble and newZoom <= maxZoomVisible
 	print(newZoom)
+
+
+func _on_type_option_item_selected(index: int) -> void:
+	type = typeDropdown.get_item_text(index)

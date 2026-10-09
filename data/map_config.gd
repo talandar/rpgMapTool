@@ -31,7 +31,7 @@ var mapMilesY: int
 var mapMarkerTypes: Array[MarkerDefinition] = []
 var mapTypeDict: Dictionary[String, MarkerDefinition] = {}
 
-var editMode: bool = true:
+var editMode: bool = false:
 	set(value):
 		editMode = value
 		changeEditMode.emit(value)
