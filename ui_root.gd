@@ -10,6 +10,9 @@ extends Node2D
 @onready var loadButton: Button = %LoadButton
 @onready var ignoreZoomToggle: CheckButton = %IgnoreZoomRestrictionsToggle
 
+@onready var drawRadiusToggle: CheckButton = %RadiusDrawToggle
+@onready var drawRadiusValue: SpinBox = %RadiusDrawValue
+
 var editControls: Array[Control] = []
 
 
@@ -37,6 +40,12 @@ func _ready() -> void:
 	# run the process as if the toggle had been run to make sure everything is in
 	# the correct state
 	_on_edit_mode_toggle_button_toggled(MapConfig.editMode)
+	
+	drawRadiusToggle.button_pressed = MapConfig.enableDrawTravelRadius
+	drawRadiusToggle.toggled.connect(func(newVal): MapConfig.enableDrawTravelRadius = newVal)
+	
+	drawRadiusValue.value = MapConfig.drawTravelRadiusMiles
+	drawRadiusValue.value_changed.connect(func(newVal): MapConfig.drawTravelRadiusMiles = newVal)
 	
 func rescale(newScale: float):
 	mapScaleBar.setScale(newScale)

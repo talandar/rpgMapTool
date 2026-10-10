@@ -134,6 +134,7 @@ func _ready() -> void:
 	
 	deleteEnableToggle.toggled.connect(func(enable: bool): deleteButton.disabled = !enable)
 	deleteButton.pressed.connect(func(): deleteMe.emit(self))
+	MapConfig.changeTravelRadiusSettings.connect(queue_redraw)
 	
 func updateDropdownItem():
 	if is_node_ready():
@@ -194,3 +195,9 @@ func zoom_changed(newZoom: float):
 
 func _on_type_option_item_selected(index: int) -> void:
 	type = typeDropdown.get_item_text(index)
+	
+func _draw() -> void:
+	if MapConfig.enableDrawTravelRadius:
+		var milesPerPixelUnscaled: float = float(MapConfig.mapMilesX)/float(MapConfig.mapPixelsX)
+		var milesPerPixelScaled = milesPerPixelUnscaled * scale.x
+		draw_circle(Vector2.ONE * 15,MapConfig.drawTravelRadiusMiles / milesPerPixelScaled, Color.BLACK,false,1,true)

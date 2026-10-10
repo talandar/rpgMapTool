@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func setScale(zoomFactor: float):
 	var milesPerPixelUnscaled: float = float(MapConfig.mapMilesX)/float(MapConfig.mapPixelsX)
-	var milesPerPixelScaled = milesPerPixelUnscaled / zoomFactor #This might need to be divided by
+	var milesPerPixelScaled = milesPerPixelUnscaled / zoomFactor
 	
 	var scaleDividerMiles = PIXELS_PER_BAR * milesPerPixelScaled
 	labelOne.text = "%d" % scaleDividerMiles

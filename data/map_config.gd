@@ -39,8 +39,18 @@ var editMode: bool = false:
 		
 var ignoreIconZoomRestrictions: bool = false
 
+var enableDrawTravelRadius: bool = false:
+	set(value):
+		enableDrawTravelRadius = value
+		changeTravelRadiusSettings.emit()
+var drawTravelRadiusMiles: float = 30:
+	set(value):
+		drawTravelRadiusMiles = value
+		changeTravelRadiusSettings.emit()
+
 
 signal changeEditMode(newMode: bool)
+signal changeTravelRadiusSettings()
 
 func _ready() -> void:
 	mapPixelsX = int(mapPicture.get_size().x)

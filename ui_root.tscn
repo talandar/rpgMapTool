@@ -85,6 +85,24 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Ignore Zoom Restrictions"
 
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=1392822023]
+layout_mode = 2
+alignment = 1
+
+[node name="RadiusDrawToggle" type="CheckButton" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2016073620]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Draw Radius"
+
+[node name="RadiusDrawValue" type="SpinBox" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1330976121]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1000000000.0
+value = 30.0
+suffix = "Miles"
+
 [node name="SaveButton" type="Button" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=189628687]
 unique_name_in_owner = true
 layout_mode = 2

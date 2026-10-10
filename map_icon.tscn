@@ -74,6 +74,7 @@ uri = "https://arstechnica.com/civis/"
 
 [node name="EditPanel" type="PanelContainer" parent="." unique_id=1273996937]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 1
 offset_left = 30.0
