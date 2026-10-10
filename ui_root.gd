@@ -9,11 +9,16 @@ extends Node2D
 var mapIconScene: PackedScene = preload("res://map_icon.tscn")
 var markers: Array[MapIcon] = []
 
+enum CLICK_MODE {NONE, MOVE_ICON, NEW_ICON}
+var currentClickMode: CLICK_MODE
+var moveModeIcon: MapIcon
+
 
 func _ready() -> void:
 	load_data()
 	camera.scale_changed.connect(rescale)
 	rescale(camera.zoom_level)
+	currentClickMode = CLICK_MODE.NONE
 	
 func rescale(newScale: float):
 	mapScaleBar.setScale(newScale)
