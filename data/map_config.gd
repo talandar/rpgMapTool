@@ -43,7 +43,7 @@ var enableDrawTravelRadius: bool = false:
 	set(value):
 		enableDrawTravelRadius = value
 		changeTravelRadiusSettings.emit()
-var drawTravelRadiusMiles: float = 30:
+var drawTravelRadiusMiles: float = 24:
 	set(value):
 		drawTravelRadiusMiles = value
 		changeTravelRadiusSettings.emit()

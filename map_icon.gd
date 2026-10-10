@@ -93,6 +93,8 @@ var _buttonTex: Texture2D:
 signal popupOpened(mapIcon: MapIcon)
 signal deleteMe(mapIcon: MapIcon)
 
+const icon_center: Vector2 = Vector2(15, 15)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	tooltip_text = markerName
@@ -200,4 +202,4 @@ func _draw() -> void:
 	if MapConfig.enableDrawTravelRadius:
 		var milesPerPixelUnscaled: float = float(MapConfig.mapMilesX)/float(MapConfig.mapPixelsX)
 		var milesPerPixelScaled = milesPerPixelUnscaled * scale.x
-		draw_circle(Vector2.ONE * 15,MapConfig.drawTravelRadiusMiles / milesPerPixelScaled, Color.BLACK,false,1,true)
+		draw_circle(icon_center,MapConfig.drawTravelRadiusMiles / milesPerPixelScaled, Color.BLACK,false,1,true)
