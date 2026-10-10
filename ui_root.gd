@@ -5,6 +5,13 @@ extends Node2D
 @onready var mapScaleBar: MapScaleBar = %ScaleBar
 @onready var camera: ZoomScrollCamera = $Camera2D
 
+@onready var addMarkerButton: Button = %AddMarkerButton
+@onready var saveButton: Button = %SaveButton
+@onready var loadButton: Button = %LoadButton
+@onready var ignoreZoomToggle: CheckButton = %IgnoreZoomRestrictionsToggle
+
+var editControls: Array[Control] = []
+
 
 var mapIconScene: PackedScene = preload("res://map_icon.tscn")
 var markers: Array[MapIcon] = []
@@ -19,6 +26,17 @@ func _ready() -> void:
 	camera.scale_changed.connect(rescale)
 	rescale(camera.zoom_level)
 	currentClickMode = CLICK_MODE.NONE
+	position = Vector2.ZERO
+	mapTextureRect.position = Vector2.ZERO
+	
+	#TODO keep this up to date!
+	editControls = [addMarkerButton, saveButton, loadButton, ignoreZoomToggle]
+	
+	ignoreZoomToggle.toggled.connect(func(ignoreZoom): MapConfig.ignoreIconZoomRestrictions = ignoreZoom; rescale(camera.zoom_level))
+	
+	# run the process as if the toggle had been run to make sure everything is in
+	# the correct state
+	_on_edit_mode_toggle_button_toggled(MapConfig.editMode)
 	
 func rescale(newScale: float):
 	mapScaleBar.setScale(newScale)
@@ -38,15 +56,11 @@ func load_data():
 			data_dict = parsed
 		else:
 			print("Failed to parse map data!  Was file empty?")
-	print(data_dict)
 	var data_marker_entries: Array = data_dict.get("MARKERS",[])
 	for marker_entry: Dictionary in data_marker_entries:
-		print(marker_entry)
-		var marker: MapIcon = mapIconScene.instantiate()
+		var marker = _new_marker()
 		marker.from_dict(marker_entry)
-		mapTextureRect.add_child(marker)
-		markers.append(marker)
-	
+
 func save_data():
 	var data_dict: Dictionary = {}
 	var data_marker_entries: Array = []
@@ -77,11 +91,50 @@ func _on_load_button_pressed() -> void:
 
 func _on_edit_mode_toggle_button_toggled(toggled_on: bool) -> void:
 	MapConfig.editMode = toggled_on
+	for c: Control in editControls:
+		c.visible = toggled_on
+	
 	
 func _unhandled_input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				print("Left button was clicked at ", event.position)
 				var mapOffset =  (event.position / camera.zoom_level) + camera.position
-				print("coords on map: ", mapOffset)
+				if currentClickMode == CLICK_MODE.NEW_ICON:
+					var marker: MapIcon = _new_marker()
+					marker.position = Vector2(mapOffset.x - marker.size.x/2, mapOffset.y - marker.size.y/2)
+					marker._on_pressed()
+					marker.type = MapConfig.defaultIconType
+					currentClickMode = CLICK_MODE.NONE
+					addMarkerButton.set_pressed_no_signal(false)
+					
+
+
+func _on_add_marker_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		currentClickMode = CLICK_MODE.NEW_ICON
+	else: 
+		currentClickMode = CLICK_MODE.NONE
+
+func _new_marker() -> MapIcon:
+	var marker: MapIcon = mapIconScene.instantiate()
+	mapTextureRect.add_child(marker)
+	markers.append(marker)
+	marker.minZoomVisizble = MapConfig.minZoom
+	marker.maxZoomVisible = MapConfig.maxZoom
+	marker.popupOpened.connect(_on_popup_clicked)
+	marker.deleteMe.connect(_on_delete_marker)
+	marker.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
+	marker.zoom_changed(camera.zoom_level)
+	return marker
+
+func _on_popup_clicked(icon: MapIcon):
+	for m:MapIcon in markers:
+		if m != icon:
+			m._on_close_button_pressed()
+			
+func _on_delete_marker(marker: MapIcon):
+	markers.erase(marker)
+	marker.deleteMe.disconnect(_on_delete_marker)
+	marker.popupOpened.disconnect(_on_popup_clicked)
+	marker.queue_free()

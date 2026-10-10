@@ -55,8 +55,17 @@ var _buttonTex: Texture2D:
 			linkDestEditLine.text = linkDest
 			linkDestEditLine.caret_column = oldCaretPos
 
-@export var minZoomVisizble: float = 0
-@export var maxZoomVisible: float = 10000000
+@export var minZoomVisizble: float:
+	set(value):
+		minZoomVisizble = value
+		if is_node_ready():
+			minZoomSpin.value = value
+
+@export var maxZoomVisible: float:
+	set(value):
+		maxZoomVisible = value
+		if is_node_ready():
+			maxZoomSpin.value = value
 
 #Display Panel Controls
 @onready var detailsPanel: PanelContainer = %DetailsPanel
@@ -73,9 +82,16 @@ var _buttonTex: Texture2D:
 @onready var descriptionEditText: TextEdit = %DescriptionTextEdit
 @onready var linkTextEditLine: LineEdit = %LinkLabelEdit
 @onready var linkDestEditLine: LineEdit = %LinkDestEdit
+
+@onready var maxZoomSpin: SpinBox = %MaxZoomEdit
+@onready var minZoomSpin: SpinBox = %MinZoomEdit
+
+@onready var deleteEnableToggle: CheckButton = %EnableDeleteToggle
+@onready var deleteButton: Button = %DeleteButton
 #and so on
 
 signal popupOpened(mapIcon: MapIcon)
+signal deleteMe(mapIcon: MapIcon)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -102,9 +118,22 @@ func _ready() -> void:
 	linkTextEditLine.text_changed.connect(func(newVal): linkButton.text = newVal)
 	linkDestEditLine.text_changed.connect(func(newVal): linkButton.uri = newVal)
 	
+	maxZoomSpin.max_value = MapConfig.maxZoom
+	maxZoomSpin.min_value = MapConfig.minZoom
+	maxZoomSpin.value = maxZoomVisible
+	maxZoomSpin.value_changed.connect(func(newMax): maxZoomVisible = newMax)
+	
+	minZoomSpin.max_value = MapConfig.maxZoom
+	minZoomSpin.min_value = MapConfig.minZoom
+	minZoomSpin.value = minZoomVisizble
+	minZoomSpin.value_changed.connect(func(newMin): minZoomVisizble = newMin)
+	
 	for inputType: MarkerDefinition in MapConfig.mapMarkerTypes:
 		typeDropdown.add_icon_item(inputType.icon, inputType.typeName)
 	updateDropdownItem()
+	
+	deleteEnableToggle.toggled.connect(func(enable: bool): deleteButton.disabled = !enable)
+	deleteButton.pressed.connect(func(): deleteMe.emit(self))
 	
 func updateDropdownItem():
 	if is_node_ready():
@@ -158,9 +187,9 @@ func _changeEditMode(canEdit: bool):
 		detailsPanel.visible=true
 
 	
+const COMPARE_EPSILON = 0.000001
 func zoom_changed(newZoom: float):
-	visible = newZoom >= minZoomVisizble and newZoom <= maxZoomVisible
-	print(newZoom)
+	visible = editPanel.visible or MapConfig.ignoreIconZoomRestrictions or ((newZoom >= minZoomVisizble - COMPARE_EPSILON) and (newZoom <= maxZoomVisible + COMPARE_EPSILON))
 
 
 func _on_type_option_item_selected(index: int) -> void:

@@ -11,18 +11,19 @@ const mapPicture: Texture2D = preload("res://data/mapFullRivers_trimmed.png")
 const mapMilesX: int = 500
 #MapMilesY is calculated from the other values
 
-# Min and Max Zoom will have to be decided by testing values.
-# one can temporarily enable zoom logging to help determine reasonable values
-# turn logging off before releasing a map
+# Min and Max Zoom will have to be decided by testing values, based on map resolution
 const minZoom: float = 0.25
 const maxZoom: float = 4
-const logCurrentZoom: bool = true
+
+
+# Pick one of the icon names from MarkerDefs to act as a default.
+const defaultIconType: String = "Cross/X"
 
 
 
 
 
-# These values are calculated
+# These values are calculated or used internally.  Should not need to change below here.
 var mapPixelsX: int
 var mapPixelsY: int
 
@@ -35,6 +36,8 @@ var editMode: bool = false:
 	set(value):
 		editMode = value
 		changeEditMode.emit(value)
+		
+var ignoreIconZoomRestrictions: bool = false
 
 
 signal changeEditMode(newMode: bool)

@@ -159,6 +159,51 @@ size_flags_horizontal = 3
 layout_mode = 2
 text = "Move Map Icon"
 
+[node name="HBoxContainer4" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1343636009]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=870893890]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Maximum Zoom Visible: "
+
+[node name="MaxZoomEdit" type="SpinBox" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=388356830]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.01
+update_on_text_changed = true
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=844452617]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=130352939]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Minimum Zoom Visible: "
+
+[node name="MinZoomEdit" type="SpinBox" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1987560662]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.01
+update_on_text_changed = true
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="EditPanel/MarginContainer/VBoxContainer" unique_id=1015178700]
+layout_mode = 2
+
+[node name="EnableDeleteToggle" type="CheckButton" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1355414828]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enable Remove"
+
+[node name="VSeparator" type="VSeparator" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=236470950]
+layout_mode = 2
+
+[node name="DeleteButton" type="Button" parent="EditPanel/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1183731006]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Remove Icon"
+
 [connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="pressed" from="DetailsPanel/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="pressed" from="EditPanel/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

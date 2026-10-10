@@ -12,16 +12,24 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 20
 script = ExtResource("1_m7l86")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1367013289]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=717730584]
+layout_mode = 2
+
+[node name="CurrentZoomLabel" type="Label" parent="VBoxContainer" unique_id=2125925017]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Current Zoom: "
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1367013289]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_constants/separation = 0
 
-[node name="Control" type="Control" parent="HBoxContainer" unique_id=2143071896]
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=2143071896]
 layout_mode = 2
 
-[node name="LabelZero" type="Label" parent="HBoxContainer/Control" unique_id=351783346]
+[node name="LabelZero" type="Label" parent="VBoxContainer/HBoxContainer/Control" unique_id=351783346]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -35,17 +43,17 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "0"
 vertical_alignment = 2
 
-[node name="ColorRect3" type="ColorRect" parent="HBoxContainer" unique_id=58332755]
+[node name="ColorRect3" type="ColorRect" parent="VBoxContainer/HBoxContainer" unique_id=58332755]
 custom_minimum_size = Vector2(50, 10)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 color = Color(0, 0, 0, 1)
 
-[node name="Control2" type="Control" parent="HBoxContainer" unique_id=1900823421]
+[node name="Control2" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1900823421]
 layout_mode = 2
 
-[node name="FirstLabel" type="Label" parent="HBoxContainer/Control2" unique_id=1292808908]
+[node name="FirstLabel" type="Label" parent="VBoxContainer/HBoxContainer/Control2" unique_id=1292808908]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -59,16 +67,16 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "10"
 vertical_alignment = 2
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer" unique_id=318616567]
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/HBoxContainer" unique_id=318616567]
 custom_minimum_size = Vector2(50, 10)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Control3" type="Control" parent="HBoxContainer" unique_id=1075187977]
+[node name="Control3" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1075187977]
 layout_mode = 2
 
-[node name="SecondLabel" type="Label" parent="HBoxContainer/Control3" unique_id=168819141]
+[node name="SecondLabel" type="Label" parent="VBoxContainer/HBoxContainer/Control3" unique_id=168819141]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -82,17 +90,17 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "10"
 vertical_alignment = 2
 
-[node name="ColorRect2" type="ColorRect" parent="HBoxContainer" unique_id=1343794140]
+[node name="ColorRect2" type="ColorRect" parent="VBoxContainer/HBoxContainer" unique_id=1343794140]
 custom_minimum_size = Vector2(50, 10)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 color = Color(0, 0, 0, 1)
 
-[node name="Control4" type="Control" parent="HBoxContainer" unique_id=539103379]
+[node name="Control4" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=539103379]
 layout_mode = 2
 
-[node name="ThirdLabel" type="Label" parent="HBoxContainer/Control4" unique_id=2094692858]
+[node name="ThirdLabel" type="Label" parent="VBoxContainer/HBoxContainer/Control4" unique_id=2094692858]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -106,16 +114,16 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "10"
 vertical_alignment = 2
 
-[node name="ColorRect4" type="ColorRect" parent="HBoxContainer" unique_id=1573398808]
+[node name="ColorRect4" type="ColorRect" parent="VBoxContainer/HBoxContainer" unique_id=1573398808]
 custom_minimum_size = Vector2(50, 10)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Control5" type="Control" parent="HBoxContainer" unique_id=348619877]
+[node name="Control5" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=348619877]
 layout_mode = 2
 
-[node name="FourthLabel" type="Label" parent="HBoxContainer/Control5" unique_id=1288004647]
+[node name="FourthLabel" type="Label" parent="VBoxContainer/HBoxContainer/Control5" unique_id=1288004647]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5

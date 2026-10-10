@@ -5,6 +5,17 @@
 [ext_resource type="Script" uid="uid://b5puit812kf8n" path="res://zoomScrollCamera.gd" id="3_3w3s3"]
 [ext_resource type="PackedScene" uid="uid://m3rkxfjgbupq" path="res://scale_bar.tscn" id="4_2apv3"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2apv3"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.28485027, 0.2848503, 0.28485018, 0.74509805)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="Control" type="Node2D" unique_id=493047518]
 script = ExtResource("1_fuknw")
 
@@ -29,7 +40,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = 270.0
-offset_bottom = 192.0
+offset_bottom = 202.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -41,35 +52,51 @@ theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/UIMarginContainer" unique_id=408170261]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-
-[node name="AddMarkerButton" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=459468665]
-layout_mode = 2
-text = "Add Marker
-"
-
-[node name="SaveButton" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=189628687]
-layout_mode = 2
-text = "Save Map"
-
-[node name="LoadButton" type="Button" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=1989617251]
-layout_mode = 2
-text = "(Re)Load Data File (Discard Changes)"
-autowrap_mode = 2
-
-[node name="EditModeToggleButton" type="CheckButton" parent="Camera2D/UIMarginContainer/VBoxContainer" unique_id=1768293651]
-layout_mode = 2
-text = "Edit Mode"
-
 [node name="ScaleBar" parent="Camera2D/UIMarginContainer" unique_id=1887668724 instance=ExtResource("4_2apv3")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 
-[connection signal="pressed" from="Camera2D/UIMarginContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
-[connection signal="pressed" from="Camera2D/UIMarginContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
-[connection signal="toggled" from="Camera2D/UIMarginContainer/VBoxContainer/EditModeToggleButton" to="." method="_on_edit_mode_toggle_button_toggled"]
+[node name="PanelContainer" type="PanelContainer" parent="Camera2D/UIMarginContainer" unique_id=1308643415]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2apv3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/UIMarginContainer/PanelContainer" unique_id=408170261]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="EditModeToggleButton" type="CheckButton" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=1768293651]
+layout_mode = 2
+text = "Edit Mode"
+
+[node name="AddMarkerButton" type="Button" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=459468665]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Add Marker
+"
+
+[node name="IgnoreZoomRestrictionsToggle" type="CheckButton" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=977015721]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ignore Zoom Restrictions"
+
+[node name="SaveButton" type="Button" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=189628687]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save Map"
+
+[node name="LoadButton" type="Button" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=1989617251]
+unique_name_in_owner = true
+layout_mode = 2
+text = "(Re)Load Data File (Discard Changes)"
+autowrap_mode = 2
+
+[connection signal="toggled" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/EditModeToggleButton" to="." method="_on_edit_mode_toggle_button_toggled"]
+[connection signal="toggled" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/AddMarkerButton" to="." method="_on_add_marker_button_toggled"]
+[connection signal="pressed" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]

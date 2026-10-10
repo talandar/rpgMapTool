@@ -53,5 +53,3 @@ func set_zoom_level(level: float, mouse_world_position = self.get_global_mouse_p
 	self.ui.scale = Vector2(1/zoom_level, 1/zoom_level)
 	self.global_position = new_position
 	scale_changed.emit(zoom_level)
-	if MapConfig.logCurrentZoom:
-		print("new zoom setting: ",zoom_level)
