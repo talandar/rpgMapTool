@@ -1,26 +1,26 @@
 {
   "MARKERS": [
-    {
-      "description": "It's big!",
-      "label": "A big fuck off mountain",
-      "link_dest": "",
-      "link_text": "View in Wiki",
-      "location_x": 794.0,
-      "location_y": 429.0,
-      "max_zoom": 10000000.0,
-      "min_zoom": 0.0,
-      "type": "Mountain"
-    },
-    {
-      "description": "",
-      "label": "Port Town",
-      "link_dest": "",
-      "link_text": "View in Wiki",
-      "location_x": 1020.0,
-      "location_y": 66.0,
-      "max_zoom": 4.0,
-      "min_zoom": 0.25,
-      "type": "Town"
-    }
+	{
+	  "description": "It's big!",
+	  "label": "A big fuck off mountain",
+	  "link_dest": "",
+	  "link_text": "View in Wiki",
+	  "location_x": 794.0,
+	  "location_y": 429.0,
+	  "max_zoom": 10000000.0,
+	  "min_zoom": 0.0,
+	  "type": "Mountain"
+	},
+	{
+	  "description": "",
+	  "label": "Port Town",
+	  "link_dest": "",
+	  "link_text": "View in Wiki",
+	  "location_x": 1020.0,
+	  "location_y": 66.0,
+	  "max_zoom": 4.0,
+	  "min_zoom": 0.25,
+	  "type": "Town"
+	}
   ]
 }
