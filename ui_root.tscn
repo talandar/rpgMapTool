@@ -120,6 +120,15 @@ layout_mode = 2
 text = "(Re)Load Data File (Discard Changes)"
 autowrap_mode = 2
 
+[node name="LayersPanel" type="PanelContainer" parent="Camera2D/UIMarginContainer" unique_id=658425637]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="LayerToggleVbox" type="VBoxContainer" parent="Camera2D/UIMarginContainer/LayersPanel" unique_id=1600296831]
+unique_name_in_owner = true
+layout_mode = 2
+
 [connection signal="toggled" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/EditModeToggleButton" to="." method="_on_edit_mode_toggle_button_toggled"]
 [connection signal="toggled" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/AddMarkerButton" to="." method="_on_add_marker_button_toggled"]
 [connection signal="pressed" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]

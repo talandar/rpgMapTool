@@ -90,5 +90,6 @@ func createLayers(layerData:Array):
 			layer.base = d.get("base", false)
 			layer.toggleable = d.get("toggleable", false)
 			layer.defaultVisible = d.get("defaultVisible", false)
+			layer.text = d.get("text", layer.image)
 			mapLayers.append(layer)
 			print(d)

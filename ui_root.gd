@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var mapLayersContainer: Node2D = %MapLayers
 @onready var mapMarkersContainer: Node2D = %MapMarkers
+@onready var layerToggleContainer: VBoxContainer = %LayerToggleVbox
 
 @onready var baseMapRect: TextureRect = %BaseMapRect
 @onready var uiContainer: Control = %UIMarginContainer
@@ -18,6 +19,8 @@ extends Node2D
 
 var editControls: Array[Control] = []
 
+var toggleLayers: Dictionary[String, TextureRect]
+
 
 var mapIconScene: PackedScene = preload("res://map_icon.tscn")
 var markers: Array[MapIcon] = []
@@ -28,7 +31,7 @@ var moveModeIcon: MapIcon
 
 
 func _ready() -> void:
-	load_data()
+	load_data(true)
 	camera.scale_changed.connect(rescale)
 	rescale(camera.zoom_level)
 	currentClickMode = CLICK_MODE.NONE
@@ -57,19 +60,30 @@ func rescale(newScale: float):
 		icon.scale = Vector2(1/newScale, 1/newScale)
 		icon.zoom_changed(newScale)
 
-func load_data():
+func load_data(initial: bool = false):
 	_clearMap()
 	baseMapRect.texture = MapConfig.baseMapTexture
 	
-	for layerData:MapLayerData in MapConfig.mapLayers:
-		var texRect: TextureRect = TextureRect.new()
-		texRect.texture = layerData.image
-		texRect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-		texRect.custom_minimum_size = Vector2(MapConfig.mapPixelsX, MapConfig.mapPixelsY)
-		texRect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		texRect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		texRect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		mapLayersContainer.add_child(texRect)
+	if initial:
+		for layerData:MapLayerData in MapConfig.mapLayers:
+			var texRect: TextureRect = TextureRect.new()
+			texRect.texture = layerData.image
+			texRect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+			texRect.custom_minimum_size = Vector2(MapConfig.mapPixelsX, MapConfig.mapPixelsY)
+			texRect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			texRect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			texRect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			mapLayersContainer.add_child(texRect)
+			
+			if layerData.toggleable:
+				toggleLayers.set(layerData.text, texRect)
+				var checkButton: CheckButton = CheckButton.new()
+				checkButton.text = layerData.text
+				checkButton.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				checkButton.set_pressed_no_signal(layerData.defaultVisible)
+				checkButton.toggled.connect(func(toggle): texRect.visible = toggle)
+				layerToggleContainer.add_child(checkButton)
+			texRect.visible = layerData.defaultVisible
 	
 	var data_dict: Dictionary = {}
 	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.READ)

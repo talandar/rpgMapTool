@@ -4,9 +4,15 @@
 		"image": "base.png",
 	},
 	{
-		"name": "Borders",
+		"text": "Country Borders",
 		"image": "borders.png",
 		"toggleable": true,
 		"defaultVisible": true
+	},
+	{
+		"text": "Province Borders",
+		"image": "provinceBorders.png",
+		"toggleable": true,
+		"defaultVisible": false,
 	}
 ]
