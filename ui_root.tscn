@@ -19,7 +19,10 @@ corner_radius_bottom_left = 8
 [node name="Control" type="Node2D" unique_id=493047518]
 script = ExtResource("1_fuknw")
 
-[node name="MapTextureRect" type="TextureRect" parent="." unique_id=1490645815]
+[node name="MapLayers" type="Node2D" parent="." unique_id=1455331004]
+unique_name_in_owner = true
+
+[node name="BaseMapRect" type="TextureRect" parent="MapLayers" unique_id=1490645815]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(100, 100)
@@ -29,6 +32,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("1_78erl")
 stretch_mode = 4
+
+[node name="MapMarkers" type="Node2D" parent="." unique_id=773767425]
+unique_name_in_owner = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1148347398]
 anchor_mode = 0

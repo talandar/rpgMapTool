@@ -1,6 +1,9 @@
 extends Node2D
 
-@onready var mapTextureRect: TextureRect = %MapTextureRect
+@onready var mapLayersContainer: Node2D = %MapLayers
+@onready var mapMarkersContainer: Node2D = %MapMarkers
+
+@onready var baseMapRect: TextureRect = %BaseMapRect
 @onready var uiContainer: Control = %UIMarginContainer
 @onready var mapScaleBar: MapScaleBar = %ScaleBar
 @onready var camera: ZoomScrollCamera = $Camera2D
@@ -30,7 +33,8 @@ func _ready() -> void:
 	rescale(camera.zoom_level)
 	currentClickMode = CLICK_MODE.NONE
 	position = Vector2.ZERO
-	mapTextureRect.position = Vector2.ZERO
+	mapMarkersContainer.position = Vector2.ZERO
+	mapLayersContainer.position = Vector2.ZERO
 	
 	#TODO keep this up to date!
 	editControls = [addMarkerButton, saveButton, loadButton, ignoreZoomToggle]
@@ -55,6 +59,18 @@ func rescale(newScale: float):
 
 func load_data():
 	_clearMap()
+	baseMapRect.texture = MapConfig.baseMapTexture
+	
+	for layerData:MapLayerData in MapConfig.mapLayers:
+		var texRect: TextureRect = TextureRect.new()
+		texRect.texture = layerData.image
+		texRect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		texRect.custom_minimum_size = Vector2(MapConfig.mapPixelsX, MapConfig.mapPixelsY)
+		texRect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		texRect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		texRect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		mapLayersContainer.add_child(texRect)
+	
 	var data_dict: Dictionary = {}
 	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.READ)
 	if data_file:
@@ -127,7 +143,7 @@ func _on_add_marker_button_toggled(toggled_on: bool) -> void:
 
 func _new_marker() -> MapIcon:
 	var marker: MapIcon = mapIconScene.instantiate()
-	mapTextureRect.add_child(marker)
+	mapMarkersContainer.add_child(marker)
 	markers.append(marker)
 	marker.minZoomVisizble = MapConfig.minZoom
 	marker.maxZoomVisible = MapConfig.maxZoom

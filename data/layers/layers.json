@@ -1,0 +1,12 @@
+[
+	{
+		"base": true,
+		"image": "base.png",
+	},
+	{
+		"name": "Borders",
+		"image": "borders.png",
+		"toggleable": true,
+		"defaultVisible": true
+	}
+]

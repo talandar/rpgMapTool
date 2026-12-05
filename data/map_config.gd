@@ -3,9 +3,6 @@ extends Node
 
 #ADJUST THESE VALUES
 
-# Preload the image file here
-const mapPicture: Texture2D = preload("res://data/mapFullRivers_trimmed.png")
-
 # The width of the entire map in miles.  Include the entire image when deciding this value,
 # not just the landmass.  
 const mapMilesX: int = 500
@@ -24,6 +21,10 @@ const defaultIconType: String = "Cross/X"
 
 
 # These values are calculated or used internally.  Should not need to change below here.
+var mapLayers: Array[MapLayerData]
+
+var baseMapTexture: Texture2D
+
 var mapPixelsX: int
 var mapPixelsY: int
 
@@ -53,8 +54,19 @@ signal changeEditMode(newMode: bool)
 signal changeTravelRadiusSettings()
 
 func _ready() -> void:
-	mapPixelsX = int(mapPicture.get_size().x)
-	mapPixelsY = int(mapPicture.get_size().y)
+	var data_file: FileAccess = FileAccess.open("res://data/layers/layers.json", FileAccess.READ)
+	if data_file:
+		var raw_data = data_file.get_as_text()
+		data_file.close()
+		var parsed = JSON.parse_string(raw_data)
+		if parsed:
+			createLayers(parsed)
+		else:
+			print("Failed to parse map layer data!  Was file empty?")
+			get_tree().quit(1)
+	
+	mapPixelsX = int(baseMapTexture.get_size().x)
+	mapPixelsY = int(baseMapTexture.get_size().y)
 	
 	mapMilesY = int(mapMilesX * float(mapPixelsY)/float(mapPixelsX))
 	
@@ -67,4 +79,16 @@ func _ready() -> void:
 			def.typeName = markerRecord["Marker Type Name"]
 			mapMarkerTypes.append(def)
 			mapTypeDict[def.typeName] = def
-			
+
+func createLayers(layerData:Array):
+	for d:Dictionary in layerData:
+		if d.get("base", false):
+			baseMapTexture = load("res://data/layers/%s" % d.get("image"))
+		else:
+			var layer: MapLayerData = MapLayerData.new()
+			layer.image = load("res://data/layers/%s" % d.get("image"))
+			layer.base = d.get("base", false)
+			layer.toggleable = d.get("toggleable", false)
+			layer.defaultVisible = d.get("defaultVisible", false)
+			mapLayers.append(layer)
+			print(d)
