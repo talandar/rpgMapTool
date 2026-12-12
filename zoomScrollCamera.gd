@@ -17,8 +17,11 @@ func _ready() -> void:
 	get_tree().root.size_changed.connect(_update_ui_size)
 
 func _update_ui_size():
+	ui.set_deferred("position", Vector2.ZERO)
 	ui.set_deferred("size", get_viewport().get_visible_rect().size)
 
+func _physics_process(_delta: float) -> void:
+	ui.set_position(Vector2.ZERO)
 
 func _unhandled_input(event):
 	if event.is_action_pressed("zoom_in"):

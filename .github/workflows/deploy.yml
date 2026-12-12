@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  GODOT_VERSION: 4.8
+
 permissions:
   contents: read
   pages: write
@@ -15,18 +18,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  godotBuild:
+  export-web:
     runs-on: ubuntu-latest
+    container:
+      image: docker://barichello/godot-ci:3.2.1
     steps:
       - uses: actions/checkout@v2
         with:
           lfs: true
-      - id: build
-        name: Build
-        uses: manleydev/build-godot-action@v1.4.1
+      - name: Setup
+        run: |
+          mkdir -v -p build/web ~/.local/share/godot/templates
+          mv /root/.local/share/godot/templates/${GODOT_VERSION}.stable ~/.local/share/godot/templates/${GODOT_VERSION}.stable
+      - name: Web Build
+        run: godot -v --export "web" ./build/web/index.html
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v1
         with:
-          name: ToolExport
-          preset: web
+          name: web
+          path: ./build/web/
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
