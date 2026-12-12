@@ -1,8 +1,8 @@
 name: Deploy Godot Project to Pages
 
 on:
-  push:
-    branches: [main]
+  tag:
+    branches: [deploy]
   workflow_dispatch:
 
 env:
