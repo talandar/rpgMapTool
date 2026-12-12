@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://nfj3yfc61hr8"]
+
+[ext_resource type="Script" uid="uid://dwkie3afg6ss4" path="res://measure_marker.gd" id="1_utaqh"]
+
+[node name="MeasureLine" type="Line2D" unique_id=345063668]
+script = ExtResource("1_utaqh")

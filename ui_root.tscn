@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dwfa3invjaexr" path="res://data/mapFullRivers_trimmed.png" id="1_78erl"]
 [ext_resource type="Script" uid="uid://jdsf7h35cyw" path="res://ui_root.gd" id="1_fuknw"]
 [ext_resource type="Script" uid="uid://b5puit812kf8n" path="res://zoomScrollCamera.gd" id="3_3w3s3"]
+[ext_resource type="PackedScene" uid="uid://nfj3yfc61hr8" path="res://measure_marker.tscn" id="3_sif21"]
 [ext_resource type="PackedScene" uid="uid://m3rkxfjgbupq" path="res://scale_bar.tscn" id="4_2apv3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2apv3"]
@@ -36,6 +37,14 @@ stretch_mode = 4
 [node name="MapMarkers" type="Node2D" parent="." unique_id=773767425]
 unique_name_in_owner = true
 
+[node name="MeasureMarker" parent="." unique_id=778572940 instance=ExtResource("3_sif21")]
+unique_name_in_owner = true
+width = 5.0
+default_color = Color(1, 0, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1148347398]
 anchor_mode = 0
 script = ExtResource("3_3w3s3")
@@ -63,44 +72,44 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 
-[node name="PanelContainer" type="PanelContainer" parent="Camera2D/UIMarginContainer" unique_id=1308643415]
+[node name="ControlsPanel" type="PanelContainer" parent="Camera2D/UIMarginContainer" unique_id=1308643415]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_2apv3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/UIMarginContainer/PanelContainer" unique_id=408170261]
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/UIMarginContainer/ControlsPanel" unique_id=408170261]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="EditModeToggleButton" type="CheckButton" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=1768293651]
+[node name="EditModeToggleButton" type="CheckButton" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=1768293651]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Edit Mode"
 
-[node name="AddMarkerButton" type="Button" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=459468665]
+[node name="AddMarkerButton" type="Button" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=459468665]
 unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
 text = "Add Marker
 "
 
-[node name="IgnoreZoomRestrictionsToggle" type="CheckButton" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=977015721]
+[node name="IgnoreZoomRestrictionsToggle" type="CheckButton" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=977015721]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Ignore Zoom Restrictions"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=1392822023]
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=1392822023]
 layout_mode = 2
 alignment = 1
 
-[node name="RadiusDrawToggle" type="CheckButton" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2016073620]
+[node name="RadiusDrawToggle" type="CheckButton" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/HBoxContainer" unique_id=2016073620]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Draw Radius"
 
-[node name="RadiusDrawValue" type="SpinBox" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1330976121]
+[node name="RadiusDrawValue" type="SpinBox" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/HBoxContainer" unique_id=1330976121]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -109,16 +118,35 @@ max_value = 1000000000.0
 value = 30.0
 suffix = "Miles"
 
-[node name="SaveButton" type="Button" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=189628687]
+[node name="SaveButton" type="Button" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=189628687]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Save Map"
 
-[node name="LoadButton" type="Button" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=1989617251]
+[node name="LoadButton" type="Button" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=1989617251]
 unique_name_in_owner = true
 layout_mode = 2
 text = "(Re)Load Data File (Discard Changes)"
 autowrap_mode = 2
+
+[node name="MeasureModeToggle" type="CheckButton" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=1785857844]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Measure Mode"
+
+[node name="measureControlsContainer" type="HBoxContainer" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=1294199923]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="ResetMeasureButton" type="Button" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/measureControlsContainer" unique_id=1416297963]
+layout_mode = 2
+text = "Reset"
+
+[node name="MeasureDisplayLabel" type="Label" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/measureControlsContainer" unique_id=95330630]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Distance: XX miles"
 
 [node name="LayersPanel" type="PanelContainer" parent="Camera2D/UIMarginContainer" unique_id=658425637]
 layout_mode = 2
@@ -129,7 +157,9 @@ size_flags_vertical = 0
 unique_name_in_owner = true
 layout_mode = 2
 
-[connection signal="toggled" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/EditModeToggleButton" to="." method="_on_edit_mode_toggle_button_toggled"]
-[connection signal="toggled" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/AddMarkerButton" to="." method="_on_add_marker_button_toggled"]
-[connection signal="pressed" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
-[connection signal="pressed" from="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="toggled" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/EditModeToggleButton" to="." method="_on_edit_mode_toggle_button_toggled"]
+[connection signal="toggled" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/AddMarkerButton" to="." method="_on_add_marker_button_toggled"]
+[connection signal="pressed" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="toggled" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/MeasureModeToggle" to="." method="_on_measure_mode_toggle_toggled"]
+[connection signal="pressed" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/measureControlsContainer/ResetMeasureButton" to="." method="_on_reset_measure_button_pressed"]

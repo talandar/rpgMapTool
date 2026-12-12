@@ -8,6 +8,8 @@ class_name MapScaleBar extends MarginContainer
 
 @onready var zoomLabel: Label = %CurrentZoomLabel
 
+var currentZoom: float = 1
+
 const PIXELS_PER_BAR = 50
 
 # Called when the node enters the scene tree for the first time.
@@ -17,7 +19,8 @@ func _ready() -> void:
 
 
 func setScale(zoomFactor: float):
-	var milesPerPixelUnscaled: float = float(MapConfig.mapMilesX)/float(MapConfig.mapPixelsX)
+	currentZoom = zoomFactor
+	var milesPerPixelUnscaled: float = float(MapConfig.mapDistanceX)/float(MapConfig.mapPixelsX)
 	var milesPerPixelScaled = milesPerPixelUnscaled / zoomFactor
 	
 	var scaleDividerMiles = PIXELS_PER_BAR * milesPerPixelScaled
@@ -27,3 +30,9 @@ func setScale(zoomFactor: float):
 	labelFour.text = "%d" % (4*scaleDividerMiles)
 	
 	zoomLabel.text = "Current Zoom: %s" % zoomFactor
+	
+func getScaledDistance(measurement: float)->float:
+	var milesPerPixelUnscaled: float = float(MapConfig.mapDistanceX)/float(MapConfig.mapPixelsX)
+	var milesPerPixelScaled = milesPerPixelUnscaled / currentZoom
+	return measurement * milesPerPixelScaled
+	

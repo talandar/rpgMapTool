@@ -200,6 +200,6 @@ func _on_type_option_item_selected(index: int) -> void:
 	
 func _draw() -> void:
 	if MapConfig.enableDrawTravelRadius:
-		var milesPerPixelUnscaled: float = float(MapConfig.mapMilesX)/float(MapConfig.mapPixelsX)
+		var milesPerPixelUnscaled: float = float(MapConfig.mapDistanceX)/float(MapConfig.mapPixelsX)
 		var milesPerPixelScaled = milesPerPixelUnscaled * scale.x
 		draw_circle(icon_center,MapConfig.drawTravelRadiusMiles / milesPerPixelScaled, Color.BLACK,false,1,true)

@@ -5,8 +5,10 @@ extends Node
 
 # The width of the entire map in miles.  Include the entire image when deciding this value,
 # not just the landmass.  
-const mapMilesX: int = 500
+const mapDistanceX: int = 500
 #MapMilesY is calculated from the other values
+
+const mapDistanceUnit: String = "Miles"
 
 # Min and Max Zoom will have to be decided by testing values, based on map resolution
 const minZoom: float = 0.25
@@ -28,7 +30,7 @@ var baseMapTexture: Texture2D
 var mapPixelsX: int
 var mapPixelsY: int
 
-var mapMilesY: int
+var mapDistanceY: int
 
 var mapMarkerTypes: Array[MarkerDefinition] = []
 var mapTypeDict: Dictionary[String, MarkerDefinition] = {}
@@ -68,7 +70,7 @@ func _ready() -> void:
 	mapPixelsX = int(baseMapTexture.get_size().x)
 	mapPixelsY = int(baseMapTexture.get_size().y)
 	
-	mapMilesY = int(mapMilesX * float(mapPixelsY)/float(mapPixelsX))
+	mapDistanceY = int(mapDistanceX * float(mapPixelsY)/float(mapPixelsX))
 	
 	var markerData = preload("res://data/MarkerDefs.csv")
 	

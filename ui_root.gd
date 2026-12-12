@@ -14,9 +14,13 @@ extends Node2D
 @onready var saveButton: Button = %SaveButton
 @onready var loadButton: Button = %LoadButton
 @onready var ignoreZoomToggle: CheckButton = %IgnoreZoomRestrictionsToggle
+@onready var measureControlsContainer: Container = %measureControlsContainer
 
 @onready var drawRadiusToggle: CheckButton = %RadiusDrawToggle
 @onready var drawRadiusValue: SpinBox = %RadiusDrawValue
+@onready var measureMarker: MeasureMarker = %MeasureMarker
+@onready var measureDisplayLabel: Label = %MeasureDisplayLabel
+@onready var measureToggle: CheckButton = %MeasureModeToggle
 
 var editControls: Array[Control] = []
 
@@ -26,8 +30,14 @@ var toggleLayers: Dictionary[String, TextureRect]
 var mapIconScene: PackedScene = preload("res://map_icon.tscn")
 var markers: Array[MapIcon] = []
 
-enum CLICK_MODE {NONE, MOVE_ICON, NEW_ICON}
-var currentClickMode: CLICK_MODE
+enum CLICK_MODE {NONE, MOVE_ICON, NEW_ICON, MEASURE}
+var currentClickMode: CLICK_MODE:
+	set(value):
+		currentClickMode = value
+		var measure: bool = (currentClickMode == CLICK_MODE.MEASURE)
+		measureControlsContainer.visible = (currentClickMode == CLICK_MODE.MEASURE)
+		measureToggle.set_pressed_no_signal(measure)
+		measureMarker.resetMeasurement()
 var moveModeIcon: MapIcon
 
 
@@ -56,6 +66,8 @@ func _ready() -> void:
 	
 	drawRadiusValue.value = MapConfig.drawTravelRadiusMiles
 	drawRadiusValue.value_changed.connect(func(newVal): MapConfig.drawTravelRadiusMiles = newVal)
+	
+	measureMarker.distanceChange.connect(_update_measurement)
 	
 func rescale(newScale: float):
 	mapScaleBar.setScale(newScale)
@@ -149,6 +161,8 @@ func _unhandled_input(event):
 					marker.type = MapConfig.defaultIconType
 					currentClickMode = CLICK_MODE.NONE
 					addMarkerButton.set_pressed_no_signal(false)
+				if currentClickMode == CLICK_MODE.MEASURE:
+					measureMarker.addMeasurePoint(mapOffset)
 					
 
 
@@ -180,3 +194,17 @@ func _on_delete_marker(marker: MapIcon):
 	marker.deleteMe.disconnect(_on_delete_marker)
 	marker.popupOpened.disconnect(_on_popup_clicked)
 	marker.queue_free()
+
+
+func _on_reset_measure_button_pressed() -> void:
+	measureMarker.resetMeasurement()
+
+
+func _on_measure_mode_toggle_toggled(toggled_on: bool) -> void:
+	currentClickMode = CLICK_MODE.MEASURE if toggled_on else CLICK_MODE.NONE
+	measureMarker.resetMeasurement()
+	
+func _update_measurement(rawDist: float):
+	var convertedDist:float = mapScaleBar.getScaledDistance(rawDist)
+	measureDisplayLabel.text = "Distance: %s %s" % [str(convertedDist).pad_decimals(2), MapConfig.mapDistanceUnit]
+	measureDisplayLabel.visible = rawDist>0
