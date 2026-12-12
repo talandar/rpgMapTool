@@ -9,6 +9,7 @@ extends Node2D
 @onready var mapScaleBar: MapScaleBar = %ScaleBar
 @onready var camera: ZoomScrollCamera = $Camera2D
 
+@onready var editModeToggle: CheckButton = %EditModeToggleButton
 @onready var addMarkerButton: Button = %AddMarkerButton
 @onready var saveButton: Button = %SaveButton
 @onready var loadButton: Button = %LoadButton
@@ -38,6 +39,8 @@ func _ready() -> void:
 	position = Vector2.ZERO
 	mapMarkersContainer.position = Vector2.ZERO
 	mapLayersContainer.position = Vector2.ZERO
+	
+	editModeToggle.visible = OS.is_debug_build()
 	
 	#TODO keep this up to date!
 	editControls = [addMarkerButton, saveButton, loadButton, ignoreZoomToggle]

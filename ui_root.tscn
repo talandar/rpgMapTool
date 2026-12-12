@@ -76,6 +76,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 
 [node name="EditModeToggleButton" type="CheckButton" parent="Camera2D/UIMarginContainer/PanelContainer/VBoxContainer" unique_id=1768293651]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Edit Mode"
 

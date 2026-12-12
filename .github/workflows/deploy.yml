@@ -1,0 +1,34 @@
+name: Deploy Godot Project to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  godotBuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+        with:
+          lfs: true
+      - id: build
+        name: Build
+        uses: manleydev/build-godot-action@v1.4.1
+        with:
+          name: ToolExport
+          preset: web
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v2
+        with:
+          name: Web Export
+          path: ${{ github.workspace }}/${{ steps.build.outputs.build }}
