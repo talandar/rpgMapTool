@@ -33,12 +33,7 @@ jobs:
       - name: Web Build
         run: godot -v --export "web" ./build/web/index.html
       - name: Upload Artifact
-        uses: actions/upload-artifact@v1
+        uses: actions/upload-artifact@v4
         with:
           name: web
           path: ./build/web/
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Web Export
-          path: ${{ github.workspace }}/${{ steps.build.outputs.build }}
