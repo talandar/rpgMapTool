@@ -34,10 +34,7 @@ enum CLICK_MODE {NONE, MOVE_ICON, NEW_ICON, MEASURE}
 var currentClickMode: CLICK_MODE:
 	set(value):
 		currentClickMode = value
-		var measure: bool = (currentClickMode == CLICK_MODE.MEASURE)
-		measureControlsContainer.visible = (currentClickMode == CLICK_MODE.MEASURE)
-		measureToggle.set_pressed_no_signal(measure)
-		measureMarker.resetMeasurement()
+		_setupClickMode()
 var moveModeIcon: MapIcon
 
 
@@ -128,6 +125,14 @@ func save_data():
 	data_file.store_string(serialized)
 	data_file.close()
 	
+func _setupClickMode():
+	var measure: bool = (currentClickMode == CLICK_MODE.MEASURE)
+	measureControlsContainer.visible = (currentClickMode == CLICK_MODE.MEASURE)
+	measureToggle.set_pressed_no_signal(measure)
+	measureMarker.resetMeasurement()
+	for marker: MapIcon in markers:
+		marker.mouse_filter = Control.MOUSE_FILTER_IGNORE if measure else Control.MOUSE_FILTER_STOP
+	
 func _clearMap():
 	for icon: MapIcon in markers:
 		icon.queue_free()
@@ -206,5 +211,5 @@ func _on_measure_mode_toggle_toggled(toggled_on: bool) -> void:
 	
 func _update_measurement(rawDist: float):
 	var convertedDist:float = mapScaleBar.getScaledDistance(rawDist)
-	measureDisplayLabel.text = "Distance: %s %s" % [str(convertedDist).pad_decimals(2), MapConfig.mapDistanceUnit]
+	measureDisplayLabel.text = "Distance: %.02f %s" % [convertedDist, MapConfig.mapDistanceUnit]
 	measureDisplayLabel.visible = rawDist>0
