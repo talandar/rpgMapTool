@@ -21,7 +21,7 @@ jobs:
   export-web:
     runs-on: ubuntu-latest
     container:
-      image: docker://barichello/godot-ci:4.8-stable
+      image: docker://barichello/godot-ci:latest
     steps:
       - uses: actions/checkout@v2
         with:
