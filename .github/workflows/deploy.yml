@@ -2,7 +2,7 @@ name: Deploy Godot Project to Pages
 
 on:
   tag:
-    branches: [deploy]
+    branches: [main]
   workflow_dispatch:
 
 env:
@@ -23,7 +23,7 @@ jobs:
     container:
       image: docker://barichello/godot-ci:latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           lfs: true
       - name: Setup
@@ -33,7 +33,7 @@ jobs:
       - name: Web Build
         run: godot -v --export "web" ./build/web/index.html
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web
           path: ./build/web/
