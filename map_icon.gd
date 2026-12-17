@@ -115,8 +115,8 @@ func _ready() -> void:
 	
 	titleLabelEditLine.text_changed.connect(func(newVal): markerName = newVal)
 	descriptionEditText.text_changed.connect(func(): description = descriptionEditText.text)
-	linkTextEditLine.text_changed.connect(func(newVal): linkButton.text = newVal)
-	linkDestEditLine.text_changed.connect(func(newVal): linkButton.uri = newVal)
+	linkTextEditLine.text_changed.connect(func(newVal): linkButton.text = newVal; linkText = newVal)
+	linkDestEditLine.text_changed.connect(func(newVal): linkButton.uri = newVal; linkDest = newVal)
 	
 	maxZoomSpin.max_value = MapConfig.maxZoom
 	maxZoomSpin.min_value = MapConfig.minZoom

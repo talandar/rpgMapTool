@@ -3,7 +3,7 @@
     {
       "description": "The home of the dwarves, a loose coalition of dwarven clans.",
       "label": "Gaz'Gath",
-      "link_dest": "",
+      "link_dest": "https://talandar.github.io/setting-wiki/places/gaz'gath/",
       "link_text": "View in Wiki",
       "location_x": 889.380859375,
       "location_y": 898.238098144531,
@@ -14,7 +14,7 @@
     {
       "description": "The home of polder, and of the artificial Memonek peoples.",
       "label": "Domhan",
-      "link_dest": "",
+      "link_dest": "https://talandar.github.io/setting-wiki/places/domhan/",
       "link_text": "View in Wiki",
       "location_x": 1633.66674804688,
       "location_y": 1511.09521484375,
@@ -25,7 +25,7 @@
     {
       "description": "Home of the Elves",
       "label": "Sumano",
-      "link_dest": "",
+      "link_dest": "https://talandar.github.io/setting-wiki/places/sumano/",
       "link_text": "View in Wiki",
       "location_x": 1253.66674804688,
       "location_y": 471.09521484375,
