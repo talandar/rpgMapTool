@@ -159,15 +159,18 @@ func _unhandled_input(event):
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				var mapOffset =  (event.position / camera.zoom_level) + camera.position
-				if currentClickMode == CLICK_MODE.NEW_ICON:
-					var marker: MapIcon = _new_marker()
-					marker.position = Vector2(mapOffset.x - marker.size.x/2, mapOffset.y - marker.size.y/2)
-					marker._on_pressed()
-					marker.type = MapConfig.defaultIconType
-					currentClickMode = CLICK_MODE.NONE
-					addMarkerButton.set_pressed_no_signal(false)
-				if currentClickMode == CLICK_MODE.MEASURE:
-					measureMarker.addMeasurePoint(mapOffset)
+				match currentClickMode:
+					CLICK_MODE.NONE:
+						_on_popup_clicked(null)
+					CLICK_MODE.NEW_ICON:
+						var marker: MapIcon = _new_marker()
+						marker.position = Vector2(mapOffset.x - marker.size.x/2, mapOffset.y - marker.size.y/2)
+						marker._on_pressed()
+						marker.type = MapConfig.defaultIconType
+						currentClickMode = CLICK_MODE.NONE
+						addMarkerButton.set_pressed_no_signal(false)
+					CLICK_MODE.MEASURE:
+						measureMarker.addMeasurePoint(mapOffset)
 					
 
 
