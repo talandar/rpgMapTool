@@ -102,7 +102,6 @@ func _ready() -> void:
 	titleLabelEditLine.text = markerName
 	
 	descriptionTextBox.text = description
-	descriptionTextBox.visible = description.length()>0
 	descriptionEditText.text = description
 	
 	linkButton.uri = linkDest
@@ -110,7 +109,6 @@ func _ready() -> void:
 	
 	linkButton.text = linkText
 	linkTextEditLine.text = linkText
-	linkButton.visible = linkDest.length()>0
 	detailsPanel.visible=false
 	editPanel.visible=false
 	MapConfig.changeEditMode.connect(_changeEditMode)
@@ -170,6 +168,8 @@ func to_dict() -> Dictionary:
 	return dict
 
 func _on_pressed() -> void:
+	linkButton.visible = linkDest.length()>0
+	descriptionTextBox.visible = description.length()>0
 	popupOpened.emit(self)
 	if MapConfig.editMode:
 		editPanel.visible = true
