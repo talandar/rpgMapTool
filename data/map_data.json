@@ -1,26 +1,37 @@
 {
   "MARKERS": [
-	{
-	  "description": "It's big!",
-	  "label": "A big fuck off mountain",
-	  "link_dest": "",
-	  "link_text": "View in Wiki",
-	  "location_x": 794.0,
-	  "location_y": 429.0,
-	  "max_zoom": 10000000.0,
-	  "min_zoom": 0.0,
-	  "type": "Mountain"
-	},
-	{
-	  "description": "",
-	  "label": "Port Town",
-	  "link_dest": "",
-	  "link_text": "View in Wiki",
-	  "location_x": 1020.0,
-	  "location_y": 66.0,
-	  "max_zoom": 4.0,
-	  "min_zoom": 0.25,
-	  "type": "Town"
-	}
+    {
+      "description": "The home of the dwarves, a loose coalition of dwarven clans.",
+      "label": "Gaz'Gath",
+      "link_dest": "",
+      "link_text": "View in Wiki",
+      "location_x": 889.380859375,
+      "location_y": 898.238098144531,
+      "max_zoom": 1.0,
+      "min_zoom": 0.25,
+      "type": "Marker-Solid"
+    },
+    {
+      "description": "The home of polder, and of the artificial Memonek peoples.",
+      "label": "Domhan",
+      "link_dest": "",
+      "link_text": "View in Wiki",
+      "location_x": 1633.66674804688,
+      "location_y": 1511.09521484375,
+      "max_zoom": 1.0,
+      "min_zoom": 0.25,
+      "type": "Marker-Solid"
+    },
+    {
+      "description": "Home of the Elves",
+      "label": "Sumano",
+      "link_dest": "",
+      "link_text": "View in Wiki",
+      "location_x": 1253.66674804688,
+      "location_y": 471.09521484375,
+      "max_zoom": 1.0,
+      "min_zoom": 0.25,
+      "type": "Marker-Solid"
+    }
   ]
 }
