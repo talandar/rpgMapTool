@@ -1,97 +1,97 @@
 {
-  "type": "FLAT",
-  "mapDistanceX": 500,
-  "mapDistanceUnit": "Miles",
-  "minZoom": 0.25,
-  "maxZoom": 4,
-  "markers": [
-	{
-	  "description": "The home of the dwarves, a loose coalition of dwarven clans.",
-	  "label": "Gaz'Gath",
-	  "link_dest": "https://talandar.github.io/setting-wiki/places/gaz'gath/",
-	  "link_text": "View in Wiki",
-	  "location_x": 889.380859375,
-	  "location_y": 898.238098144531,
-	  "max_zoom": 1.0,
-	  "min_zoom": 0.25,
-	  "type": "Marker-Solid"
-	},
-	{
-	  "description": "The home of polder, and of the artificial Memonek peoples.",
-	  "label": "Domhan",
-	  "link_dest": "https://talandar.github.io/setting-wiki/places/domhan/",
-	  "link_text": "View in Wiki",
-	  "location_x": 1633.66674804688,
-	  "location_y": 1511.09521484375,
-	  "max_zoom": 1.0,
-	  "min_zoom": 0.25,
-	  "type": "Marker-Solid"
-	},
-	{
-	  "description": "Home of the Elves",
-	  "label": "Sumano",
-	  "link_dest": "https://talandar.github.io/setting-wiki/places/sumano/",
-	  "link_text": "View in Wiki",
-	  "location_x": 1253.66674804688,
-	  "location_y": 471.09521484375,
-	  "max_zoom": 1.0,
-	  "min_zoom": 0.25,
-	  "type": "Marker-Solid"
-	},
-	{
-	  "description": "",
-	  "label": "Jash'zan",
-	  "link_dest": "",
-	  "link_text": "View in Wiki",
-	  "location_x": 802.309448242188,
-	  "location_y": 1535.77380371094,
-	  "max_zoom": 4.0,
-	  "min_zoom": 1.0,
-	  "type": "Marker-Solid"
-	},
-	{
-	  "description": "",
-	  "label": "Shahan",
-	  "link_dest": "",
-	  "link_text": "View in Wiki",
-	  "location_x": 1763.07897949219,
-	  "location_y": 806.845336914062,
-	  "max_zoom": 4.0,
-	  "min_zoom": 0.25,
-	  "type": "Marker-Solid"
-	},
-	{
-	  "description": "",
-	  "label": "N'Jara",
-	  "link_dest": "",
-	  "link_text": "View in Wiki",
-	  "location_x": 520.856811523438,
-	  "location_y": 882.40087890625,
-	  "max_zoom": 4.0,
-	  "min_zoom": 1.0,
-	  "type": "Marker-Solid"
-	},
-	{
-	  "description": "",
-	  "label": "T'Wen",
-	  "link_dest": "",
-	  "link_text": "View in Wiki",
-	  "location_x": 183.078979492188,
-	  "location_y": 313.511993408203,
-	  "max_zoom": 4.0,
-	  "min_zoom": 1.0,
-	  "type": "Marker-Solid"
-	},
-	{
-	  "description": "",
-	  "label": "Lomewe",
-	  "link_dest": "",
-	  "link_text": "View in Wiki",
-	  "location_x": 940.856811523438,
-	  "location_y": 173.511962890625,
-	  "max_zoom": 4.0,
-	  "min_zoom": 1.0,
-	  "type": "Marker-Solid"
-	}
-  ]
+	"mapDistanceUnit": "Miles",
+	"mapDistanceX": 500,
+	"markers": [
+		{
+			"description": "The home of the dwarves, a loose coalition of dwarven clans.",
+			"label": "Gaz'Gath",
+			"link_dest": "https://talandar.github.io/setting-wiki/places/gaz'gath/",
+			"link_text": "View in Wiki",
+			"location_x": 889.380859375,
+			"location_y": 898.238098144531,
+			"max_zoom": 1.0,
+			"min_zoom": 0.25,
+			"type": "Marker-Solid"
+		},
+		{
+			"description": "The home of polder, and of the artificial Memonek peoples.",
+			"label": "Domhan",
+			"link_dest": "https://talandar.github.io/setting-wiki/places/domhan/",
+			"link_text": "View in Wiki",
+			"location_x": 1633.66674804688,
+			"location_y": 1511.09521484375,
+			"max_zoom": 1.0,
+			"min_zoom": 0.25,
+			"type": "Marker-Solid"
+		},
+		{
+			"description": "Home of the Elves",
+			"label": "Sumano",
+			"link_dest": "https://talandar.github.io/setting-wiki/places/sumano/",
+			"link_text": "View in Wiki",
+			"location_x": 1253.66674804688,
+			"location_y": 471.09521484375,
+			"max_zoom": 1.0,
+			"min_zoom": 0.25,
+			"type": "Marker-Solid"
+		},
+		{
+			"description": "",
+			"label": "Jash'zan",
+			"link_dest": "",
+			"link_text": "View in Wiki",
+			"location_x": 802.309448242188,
+			"location_y": 1535.77380371094,
+			"max_zoom": 4.0,
+			"min_zoom": 1.0,
+			"type": "Marker-Solid"
+		},
+		{
+			"description": "",
+			"label": "Shahan",
+			"link_dest": "",
+			"link_text": "View in Wiki",
+			"location_x": 1763.07897949219,
+			"location_y": 806.845336914062,
+			"max_zoom": 4.0,
+			"min_zoom": 0.25,
+			"type": "Marker-Solid"
+		},
+		{
+			"description": "",
+			"label": "N'Jara",
+			"link_dest": "",
+			"link_text": "View in Wiki",
+			"location_x": 520.856811523438,
+			"location_y": 882.40087890625,
+			"max_zoom": 4.0,
+			"min_zoom": 1.0,
+			"type": "Marker-Solid"
+		},
+		{
+			"description": "",
+			"label": "T'Wen",
+			"link_dest": "",
+			"link_text": "View in Wiki",
+			"location_x": 183.078979492188,
+			"location_y": 313.511993408203,
+			"max_zoom": 4.0,
+			"min_zoom": 1.0,
+			"type": "Marker-Solid"
+		},
+		{
+			"description": "",
+			"label": "Lomewe",
+			"link_dest": "",
+			"link_text": "View in Wiki",
+			"location_x": 940.856811523438,
+			"location_y": 173.511962890625,
+			"max_zoom": 4.0,
+			"min_zoom": 1.0,
+			"type": "Marker-Solid"
+		}
+	],
+	"maxZoom": 4.0,
+	"minZoom": 0.25,
+	"type": "FLAT"
 }

@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func setScale(zoomFactor: float):
 	currentZoom = zoomFactor
-	var milesPerPixelUnscaled: float = float(MapConfig.mapDistanceX)/float(MapConfig.mapPixelsX)
+	var milesPerPixelUnscaled: float = float(MapConfig.getMapDistanceX())/float(MapConfig.getMapPixelsX())
 	var milesPerPixelScaled = milesPerPixelUnscaled / zoomFactor
 	
 	var scaleDividerMiles = PIXELS_PER_BAR * milesPerPixelScaled

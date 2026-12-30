@@ -24,11 +24,9 @@ extends Node2D
 
 var editControls: Array[Control] = []
 
-var toggleLayers: Dictionary[String, TextureRect]
-
-
-var mapIconScene: PackedScene = preload("res://map_icon.tscn")
 var markers: Array[MapIcon] = []
+
+var toggleLayers: Dictionary[String, TextureRect]
 
 enum CLICK_MODE {NONE, MOVE_ICON, NEW_ICON, MEASURE}
 var currentClickMode: CLICK_MODE:
@@ -39,7 +37,7 @@ var moveModeIcon: MapIcon
 
 
 func _ready() -> void:
-	load_data(true)
+	load_map()
 	camera.scale_changed.connect(rescale)
 	rescale(camera.zoom_level)
 	currentClickMode = CLICK_MODE.NONE
@@ -72,52 +70,40 @@ func rescale(newScale: float):
 		icon.scale = Vector2(1/newScale, 1/newScale)
 		icon.zoom_changed(newScale)
 
-func load_data(initial: bool = false):
-	_clearMap()
-	baseMapRect.texture = MapConfig.baseMapTexture
+
+func unload_map():
+	pass#TODO!
+
+func load_map():
+	baseMapRect.texture = MapConfig.getBaseMapTexture()
 	
-	if initial:
-		for layerData:MapLayerData in MapConfig.mapLayers:
-			var texRect: TextureRect = TextureRect.new()
-			texRect.texture = layerData.image
-			texRect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-			texRect.custom_minimum_size = Vector2(MapConfig.mapPixelsX, MapConfig.mapPixelsY)
-			texRect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			texRect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			texRect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			mapLayersContainer.add_child(texRect)
-			
-			if layerData.toggleable:
-				toggleLayers.set(layerData.text, texRect)
-				var checkButton: CheckButton = CheckButton.new()
-				checkButton.text = layerData.text
-				checkButton.alignment = HORIZONTAL_ALIGNMENT_RIGHT
-				checkButton.set_pressed_no_signal(layerData.defaultVisible)
-				checkButton.toggled.connect(func(toggle): texRect.visible = toggle)
-				layerToggleContainer.add_child(checkButton)
-			texRect.visible = layerData.defaultVisible
-	
-	var data_dict: Dictionary = {}
-	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.READ)
-	if data_file:
-		var raw_data = data_file.get_as_text()
-		data_file.close()
-		var parsed = JSON.parse_string(raw_data)
-		if parsed:
-			data_dict = parsed
-		else:
-			print("Failed to parse map data!  Was file empty?")
-	var data_marker_entries: Array = data_dict.get("markers",[])
-	for marker_entry: Dictionary in data_marker_entries:
-		var marker = _new_marker()
-		marker.from_dict(marker_entry)
-	#load map settings?
-	MapConfig.mapDistanceUnit = data_dict.get("mapDistanceUnit", "Miles")
-	#data_dict["type"] = "FLAT"
-	
-	MapConfig.mapDistanceX = data_dict.get("mapDistanceX", 500)
-	MapConfig.minZoom = data_dict.get("minZoom", 0.25)
-	MapConfig.maxZoom = data_dict.get("maxZoom", 4)
+	for layerData:MapLayerData in MapConfig.getLayers():
+		var texRect: TextureRect = TextureRect.new()
+		texRect.texture = layerData.image
+		texRect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		texRect.custom_minimum_size = Vector2(MapConfig.getMapPixelsX(), MapConfig.getMapPixelsY())
+		texRect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		texRect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		texRect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		mapLayersContainer.add_child(texRect)
+		
+		if layerData.toggleable:
+			toggleLayers.set(layerData.text, texRect)
+			var checkButton: CheckButton = CheckButton.new()
+			checkButton.text = layerData.text
+			checkButton.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			checkButton.set_pressed_no_signal(layerData.defaultVisible)
+			checkButton.toggled.connect(func(toggle): texRect.visible = toggle)
+			layerToggleContainer.add_child(checkButton)
+		texRect.visible = layerData.defaultVisible
+		
+		for marker_entry: MapIcon in MapConfig.getMarkers():
+			markers.append(marker_entry)
+			marker_entry.popupOpened.connect(_on_popup_clicked)
+			marker_entry.deleteMe.connect(_on_delete_marker)
+			marker_entry.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
+			marker_entry.zoom_changed(camera.zoom_level)
+		
 
 func save_data():
 	var data_dict: Dictionary = {}
@@ -133,7 +119,7 @@ func save_data():
 	data_dict["maxZoom"] = MapConfig.maxZoom
 	
 	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.WRITE)
-	var serialized = JSON.stringify(data_dict,"  ",true)
+	var serialized = JSON.stringify(data_dict,"    ",true)
 	data_file.store_string(serialized)
 	data_file.close()
 	
@@ -157,7 +143,7 @@ func _on_save_button_pressed() -> void:
 
 func _on_load_button_pressed() -> void:
 	#TODO: verify load is wanted (will discard unsaved!)
-	load_data()
+	pass#load_data()
 
 
 func _on_edit_mode_toggle_button_toggled(toggled_on: bool) -> void:
@@ -175,12 +161,15 @@ func _unhandled_input(event):
 					CLICK_MODE.NONE:
 						_on_popup_clicked(null)
 					CLICK_MODE.NEW_ICON:
+						print("create new marker!")
+						""" TODO
 						var marker: MapIcon = _new_marker()
 						marker.position = Vector2(mapOffset.x - marker.size.x/2, mapOffset.y - marker.size.y/2)
 						marker._on_pressed()
 						marker.type = MapConfig.defaultIconType
 						currentClickMode = CLICK_MODE.NONE
 						addMarkerButton.set_pressed_no_signal(false)
+						"""
 					CLICK_MODE.MEASURE:
 						measureMarker.addMeasurePoint(mapOffset)
 					
@@ -191,18 +180,6 @@ func _on_add_marker_button_toggled(toggled_on: bool) -> void:
 		currentClickMode = CLICK_MODE.NEW_ICON
 	else: 
 		currentClickMode = CLICK_MODE.NONE
-
-func _new_marker() -> MapIcon:
-	var marker: MapIcon = mapIconScene.instantiate()
-	mapMarkersContainer.add_child(marker)
-	markers.append(marker)
-	marker.minZoomVisizble = MapConfig.minZoom
-	marker.maxZoomVisible = MapConfig.maxZoom
-	marker.popupOpened.connect(_on_popup_clicked)
-	marker.deleteMe.connect(_on_delete_marker)
-	marker.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
-	marker.zoom_changed(camera.zoom_level)
-	return marker
 
 func _on_popup_clicked(icon: MapIcon):
 	for m:MapIcon in markers:

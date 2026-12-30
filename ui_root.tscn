@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dwngfvpagomke"]
 
-[ext_resource type="Texture2D" uid="uid://dwfa3invjaexr" path="res://data/mapFullRivers_trimmed.png" id="1_78erl"]
 [ext_resource type="Script" uid="uid://jdsf7h35cyw" path="res://ui_root.gd" id="1_fuknw"]
 [ext_resource type="Script" uid="uid://b5puit812kf8n" path="res://zoomScrollCamera.gd" id="3_3w3s3"]
 [ext_resource type="PackedScene" uid="uid://nfj3yfc61hr8" path="res://measure_marker.tscn" id="3_sif21"]
@@ -31,7 +30,6 @@ offset_right = 2048.0
 offset_bottom = 2048.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("1_78erl")
 stretch_mode = 4
 
 [node name="MapMarkers" type="Node2D" parent="." unique_id=773767425]

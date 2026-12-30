@@ -48,7 +48,7 @@ func _unhandled_input(event):
 		
 func set_zoom_level(level: float, mouse_world_position = self.get_global_mouse_position()):
 	var old_zoom_level = zoom_level
-	zoom_level = clampf(level, MapConfig.minZoom, MapConfig.maxZoom)
+	zoom_level = clampf(level, MapConfig.getMinZoom(), MapConfig.getMaxZoom())
 	var direction = (mouse_world_position - self.global_position)
 	var new_position = self.global_position + direction - ((direction) / (zoom_level/old_zoom_level))
 	

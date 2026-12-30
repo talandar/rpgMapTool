@@ -1,0 +1,24 @@
+{
+	"name": "Celestia",
+	"priority": 30,
+	"layers": [
+		{
+			"base": true,
+			"image": "Celestia.png",
+		},
+		{
+			"text": "Country Borders",
+			"image": "borders.png",
+			"toggleable": false,
+			"defaultVisible": true
+		}
+	],
+	"mapDistanceUnit": "Miles",
+	"mapDistanceX": 500,
+	"markers": [
+		
+	],
+	"maxZoom": 4.0,
+	"minZoom": 0.25,
+	"type": "FLAT"
+}
