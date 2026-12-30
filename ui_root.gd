@@ -22,6 +22,8 @@ extends Node2D
 @onready var measureDisplayLabel: Label = %MeasureDisplayLabel
 @onready var measureToggle: CheckButton = %MeasureModeToggle
 
+@onready var mapSelectDropdown: OptionButton = %MapSelector
+
 var editControls: Array[Control] = []
 
 var markers: Array[MapIcon] = []
@@ -37,9 +39,16 @@ var moveModeIcon: MapIcon
 
 
 func _ready() -> void:
+	
+	for mapData: MapData in MapConfig.loadedMaps:
+		mapSelectDropdown.add_item(mapData.label)
+	
+	
 	load_map()
 	camera.scale_changed.connect(rescale)
+	camera.set_zoom_level(MapConfig.getMinZoom(), Vector2.ZERO)
 	rescale(camera.zoom_level)
+	centerMap()
 	currentClickMode = CLICK_MODE.NONE
 	position = Vector2.ZERO
 	mapMarkersContainer.position = Vector2.ZERO
@@ -64,6 +73,20 @@ func _ready() -> void:
 	
 	measureMarker.distanceChange.connect(_update_measurement)
 	
+func change_map(newMapIndex: int):
+	print("change to map with index %s" % newMapIndex)
+	var newMap: MapData = MapConfig.loadedMaps.get(newMapIndex)
+	unload_map()
+	MapConfig.currentMap = newMap
+	load_map()
+	camera.set_zoom_level(newMap.minZoom)
+	rescale(camera.zoom_level)
+	currentClickMode = CLICK_MODE.NONE
+	position = Vector2.ZERO
+	mapMarkersContainer.position = Vector2.ZERO
+	mapLayersContainer.position = Vector2.ZERO
+	
+	
 func rescale(newScale: float):
 	mapScaleBar.setScale(newScale)
 	for icon: MapIcon in markers:
@@ -72,7 +95,16 @@ func rescale(newScale: float):
 
 
 func unload_map():
-	pass#TODO!
+	for layer: TextureRect in mapLayersContainer.get_children():
+		if layer != baseMapRect:
+			mapLayersContainer.remove_child(layer)
+			layer.queue_free()
+	
+	for marker_entry: MapIcon in markers:
+		marker_entry.popupOpened.disconnect(_on_popup_clicked)
+		marker_entry.deleteMe.disconnect(_on_delete_marker)
+		mapMarkersContainer.remove_child(marker_entry)
+	markers.clear()
 
 func load_map():
 	baseMapRect.texture = MapConfig.getBaseMapTexture()
@@ -103,6 +135,13 @@ func load_map():
 			marker_entry.deleteMe.connect(_on_delete_marker)
 			marker_entry.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
 			marker_entry.zoom_changed(camera.zoom_level)
+			mapMarkersContainer.add_child(marker_entry)
+	centerMap()
+	
+func centerMap():
+	var mapCenter: Vector2 = (baseMapRect.size / 2) + baseMapRect.global_position
+	camera.global_position = Vector2.ZERO
+	pass#TODO
 		
 
 func save_data():
@@ -203,5 +242,5 @@ func _on_measure_mode_toggle_toggled(toggled_on: bool) -> void:
 	
 func _update_measurement(rawDist: float):
 	var convertedDist:float = mapScaleBar.getScaledDistance(rawDist)
-	measureDisplayLabel.text = "Distance: %.02f %s" % [convertedDist, MapConfig.mapDistanceUnit]
+	measureDisplayLabel.text = "Distance: %.02f %s" % [convertedDist, MapConfig.getMapDistanceUnit()]
 	measureDisplayLabel.visible = rawDist>0

@@ -15,6 +15,8 @@ var markers: Array[MapMarkerData]
 
 
 func from_dict(resourceDirectory: String, data_dict: Dictionary) -> void:
+	label = data_dict.get("name")
+	priority = data_dict.get("priority")
 	var data_marker_entries: Array = data_dict.get("markers",[])
 	markers.clear()
 	for marker_entry: Dictionary in data_marker_entries:

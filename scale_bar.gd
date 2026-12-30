@@ -32,7 +32,7 @@ func setScale(zoomFactor: float):
 	zoomLabel.text = "Current Zoom: %s" % zoomFactor
 	
 func getScaledDistance(measurement: float)->float:
-	var milesPerPixelUnscaled: float = float(MapConfig.mapDistanceX)/float(MapConfig.mapPixelsX)
+	var milesPerPixelUnscaled: float = float(MapConfig.getMapDistanceX())/float(MapConfig.getMapPixelsX())
 	var milesPerPixelScaled = milesPerPixelUnscaled / currentZoom
 	return measurement * milesPerPixelScaled
 	

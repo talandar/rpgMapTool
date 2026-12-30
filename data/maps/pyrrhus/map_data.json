@@ -1,0 +1,18 @@
+{
+	"name": "Pyrrhus",
+	"priority": 30,
+	"layers": [
+		{
+			"base": true,
+			"image": "Pyrrhus.png",
+		}
+	],
+	"mapDistanceUnit": "Miles",
+	"mapDistanceX": 300,
+	"markers": [
+		
+	],
+	"maxZoom": 4.0,
+	"minZoom": 0.25,
+	"type": "FLAT"
+}

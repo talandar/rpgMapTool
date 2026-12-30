@@ -92,12 +92,6 @@ text = "Map: "
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-selected = 0
-item_count = 2
-popup/item_0/text = "Map One"
-popup/item_0/id = 0
-popup/item_1/text = "Map Two"
-popup/item_1/id = 1
 
 [node name="EditModeToggleButton" type="CheckButton" parent="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer" unique_id=1768293651]
 unique_name_in_owner = true
@@ -173,6 +167,8 @@ size_flags_vertical = 0
 unique_name_in_owner = true
 layout_mode = 2
 
+[connection signal="item_focused" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/MapListHbox/MapSelector" to="." method="change_map"]
+[connection signal="item_selected" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/MapListHbox/MapSelector" to="." method="change_map"]
 [connection signal="toggled" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/EditModeToggleButton" to="." method="_on_edit_mode_toggle_button_toggled"]
 [connection signal="toggled" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/AddMarkerButton" to="." method="_on_add_marker_button_toggled"]
 [connection signal="pressed" from="Camera2D/UIMarginContainer/ControlsPanel/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
