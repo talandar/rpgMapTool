@@ -3,20 +3,20 @@ extends Node
 
 #ADJUST THESE VALUES
 
-# The width of the entire map in miles.  Include the entire image when deciding this value,
+# The width of the entire map in mapDistanceUnit units.  Include the entire image when deciding this value,
 # not just the landmass.  
-const mapDistanceX: int = 500
+var mapDistanceX: int = 500
 #MapMilesY is calculated from the other values
 
-const mapDistanceUnit: String = "Miles"
+var mapDistanceUnit: String = "Miles"
 
 # Min and Max Zoom will have to be decided by testing values, based on map resolution
-const minZoom: float = 0.25
-const maxZoom: float = 4
+var minZoom: float = 0.25
+var maxZoom: float = 4
 
 
 # Pick one of the icon names from MarkerDefs to act as a default.
-const defaultIconType: String = "Cross/X"
+var defaultIconType: String = "Cross/X"
 
 
 

@@ -107,10 +107,17 @@ func load_data(initial: bool = false):
 			data_dict = parsed
 		else:
 			print("Failed to parse map data!  Was file empty?")
-	var data_marker_entries: Array = data_dict.get("MARKERS",[])
+	var data_marker_entries: Array = data_dict.get("markers",[])
 	for marker_entry: Dictionary in data_marker_entries:
 		var marker = _new_marker()
 		marker.from_dict(marker_entry)
+	#load map settings?
+	MapConfig.mapDistanceUnit = data_dict.get("mapDistanceUnit", "Miles")
+	#data_dict["type"] = "FLAT"
+	
+	MapConfig.mapDistanceX = data_dict.get("mapDistanceX", 500)
+	MapConfig.minZoom = data_dict.get("minZoom", 0.25)
+	MapConfig.maxZoom = data_dict.get("maxZoom", 4)
 
 func save_data():
 	var data_dict: Dictionary = {}
@@ -118,7 +125,12 @@ func save_data():
 	for m: MapIcon in markers:
 		var thisMarkerData: Dictionary = m.to_dict()
 		data_marker_entries.append(thisMarkerData)
-	data_dict["MARKERS"] = data_marker_entries
+	data_dict["markers"] = data_marker_entries
+	data_dict["type"] = "FLAT"
+	data_dict["mapDistanceUnit"] = MapConfig.mapDistanceUnit
+	data_dict["mapDistanceX"] = MapConfig.mapDistanceX
+	data_dict["minZoom"] = MapConfig.minZoom
+	data_dict["maxZoom"] = MapConfig.maxZoom
 	
 	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.WRITE)
 	var serialized = JSON.stringify(data_dict,"  ",true)

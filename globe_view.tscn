@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dpc4uldjaa6sg"]
+
+[ext_resource type="Shader" uid="uid://d1hkfsnhqhpha" path="res://sphere-shader.gdshader" id="1_aujgg"]
+[ext_resource type="Texture2D" uid="uid://dhu0soo1ggp4k" path="res://data/GlobeMapForAnimatedGlobe.png" id="1_sn48t"]
+[ext_resource type="Script" uid="uid://dpubg0dwglh65" path="res://csg_sphere_3d.gd" id="3_5jv3q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tao7l"]
+render_priority = 0
+shader = ExtResource("1_aujgg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sn48t"]
+render_priority = 5
+next_pass = SubResource("ShaderMaterial_tao7l")
+albedo_texture = ExtResource("1_sn48t")
+
+[node name="GlobeView" type="Node3D" unique_id=1134802983]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=809820000]
+transform = Transform3D(1, 0, 0, 0, 0.86127, -0.5081476, 0, 0.5081476, 0.86127, 0.05377102, -0.16421214, -0.12226358)
+radius = 14.576
+radial_segments = 60
+rings = 30
+material = SubResource("StandardMaterial3D_sn48t")
+script = ExtResource("3_5jv3q")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1746593025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26.028032)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=255841426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2295442, 2.6050317)
