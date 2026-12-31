@@ -165,6 +165,7 @@ func _on_save_button_pressed() -> void:
 
 
 func _on_load_button_pressed() -> void:
+	#TODO: unsaved notice?
 	#TODO: verify load is wanted (will discard unsaved!)
 	pass#load_data()
 
@@ -188,11 +189,13 @@ func _unhandled_input(event):
 						var marker: MapIcon = MapConfig.currentMap._new_marker()
 						mapMarkersContainer.add_child(marker)
 						marker.position = Vector2(mapOffset.x - marker.size.x/2, mapOffset.y - marker.size.y/2)
+						marker.popupOpened.connect(_on_popup_clicked)
+						marker.deleteMe.connect(_on_delete_marker)
+						marker.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
+						marker.zoom_changed(camera.zoom_level)
 						marker._on_pressed()
 						marker.type = MapConfig.defaultIconType
 						markers.append(marker)
-						#TODO: this needs to be MapMarkerData, not MapIcon MapConfig.currentMap.markers.append(marker)
-						# add the data to the layer, add the icon to the map
 						currentClickMode = CLICK_MODE.NONE
 						addMarkerButton.set_pressed_no_signal(false)
 					CLICK_MODE.MEASURE:
