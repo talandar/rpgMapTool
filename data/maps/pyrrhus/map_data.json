@@ -1,6 +1,6 @@
 {
 	"name": "Pyrrhus",
-	"priority": 30,
+	"priority": 40,
 	"layers": [
 		{
 			"base": true,

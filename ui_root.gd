@@ -85,6 +85,7 @@ func change_map(newMapIndex: int):
 	position = Vector2.ZERO
 	mapMarkersContainer.position = Vector2.ZERO
 	mapLayersContainer.position = Vector2.ZERO
+	centerMap()
 	
 	
 func rescale(newScale: float):
@@ -136,31 +137,10 @@ func load_map():
 			marker_entry.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
 			marker_entry.zoom_changed(camera.zoom_level)
 			mapMarkersContainer.add_child(marker_entry)
-	centerMap()
 	
 func centerMap():
-	var mapCenter: Vector2 = (baseMapRect.size / 2) + baseMapRect.global_position
+	#TODO make this center for reals
 	camera.global_position = Vector2.ZERO
-	pass#TODO
-		
-
-func save_data():
-	var data_dict: Dictionary = {}
-	var data_marker_entries: Array = []
-	for m: MapIcon in markers:
-		var thisMarkerData: Dictionary = m.to_dict()
-		data_marker_entries.append(thisMarkerData)
-	data_dict["markers"] = data_marker_entries
-	data_dict["type"] = "FLAT"
-	data_dict["mapDistanceUnit"] = MapConfig.mapDistanceUnit
-	data_dict["mapDistanceX"] = MapConfig.mapDistanceX
-	data_dict["minZoom"] = MapConfig.minZoom
-	data_dict["maxZoom"] = MapConfig.maxZoom
-	
-	var data_file: FileAccess = FileAccess.open("res://data/map_data.json", FileAccess.WRITE)
-	var serialized = JSON.stringify(data_dict,"    ",true)
-	data_file.store_string(serialized)
-	data_file.close()
 	
 func _setupClickMode():
 	var measure: bool = (currentClickMode == CLICK_MODE.MEASURE)
@@ -177,7 +157,7 @@ func _clearMap():
 
 
 func _on_save_button_pressed() -> void:
-	save_data()
+	pass #TODO
 
 
 func _on_load_button_pressed() -> void:
@@ -201,14 +181,16 @@ func _unhandled_input(event):
 						_on_popup_clicked(null)
 					CLICK_MODE.NEW_ICON:
 						print("create new marker!")
-						""" TODO
-						var marker: MapIcon = _new_marker()
+						var marker: MapIcon = MapConfig.currentMap._new_marker()
+						mapMarkersContainer.add_child(marker)
 						marker.position = Vector2(mapOffset.x - marker.size.x/2, mapOffset.y - marker.size.y/2)
 						marker._on_pressed()
 						marker.type = MapConfig.defaultIconType
+						markers.append(marker)
+						#TODO: this needs to be MapMarkerData, not MapIcon MapConfig.currentMap.markers.append(marker)
+						# add the data to the layer, add the icon to the map
 						currentClickMode = CLICK_MODE.NONE
 						addMarkerButton.set_pressed_no_signal(false)
-						"""
 					CLICK_MODE.MEASURE:
 						measureMarker.addMeasurePoint(mapOffset)
 					

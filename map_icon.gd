@@ -1,9 +1,11 @@
 class_name MapIcon extends TextureButton
 
+static var _scene: PackedScene = preload("res://map_icon.tscn")
+
 @export var type: String:
 	set(value):
 		type = value
-		var markerType: MarkerDefinition = MapConfig.mapTypeDict[value]
+		var markerType: MarkerDefinition = MapConfig.mapMarkerNameTypeDict[value]
 		_buttonTex = markerType.icon
 		updateDropdownItem()
 
@@ -95,6 +97,15 @@ signal deleteMe(mapIcon: MapIcon)
 
 const icon_center: Vector2 = Vector2(15, 15)
 
+static func fromDef(definition:MapMarkerData)->MapIcon:
+	var marker: MapIcon = _scene.instantiate()
+	
+	#TODO finish icon init
+	marker.type = definition.type
+	marker.markerName = definition.label
+	
+	return marker
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	tooltip_text = markerName
@@ -118,13 +129,13 @@ func _ready() -> void:
 	linkTextEditLine.text_changed.connect(func(newVal): linkButton.text = newVal; linkText = newVal)
 	linkDestEditLine.text_changed.connect(func(newVal): linkButton.uri = newVal; linkDest = newVal)
 	
-	maxZoomSpin.max_value = MapConfig.maxZoom
-	maxZoomSpin.min_value = MapConfig.minZoom
+	maxZoomSpin.max_value = MapConfig.getMaxZoom()
+	maxZoomSpin.min_value = MapConfig.getMinZoom()
 	maxZoomSpin.value = maxZoomVisible
 	maxZoomSpin.value_changed.connect(func(newMax): maxZoomVisible = newMax)
 	
-	minZoomSpin.max_value = MapConfig.maxZoom
-	minZoomSpin.min_value = MapConfig.minZoom
+	minZoomSpin.max_value = MapConfig.getMaxZoom()
+	minZoomSpin.min_value = MapConfig.getMinZoom()
 	minZoomSpin.value = minZoomVisizble
 	minZoomSpin.value_changed.connect(func(newMin): minZoomVisizble = newMin)
 	
@@ -200,6 +211,6 @@ func _on_type_option_item_selected(index: int) -> void:
 	
 func _draw() -> void:
 	if MapConfig.enableDrawTravelRadius:
-		var milesPerPixelUnscaled: float = float(MapConfig.mapDistanceX)/float(MapConfig.mapPixelsX)
+		var milesPerPixelUnscaled: float = float(MapConfig.getMapDistanceX())/float(MapConfig.getMapPixelsX())
 		var milesPerPixelScaled = milesPerPixelUnscaled * scale.x
 		draw_circle(icon_center,MapConfig.drawTravelRadiusMiles / milesPerPixelScaled, Color.BLACK,false,1,true)

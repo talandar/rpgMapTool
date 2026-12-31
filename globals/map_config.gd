@@ -7,6 +7,7 @@ var currentMap: MapData
 
 
 func getMarkers() -> Array[MapIcon]:
+	#TODO
 	return currentMap.icons
 
 func getLayers() -> Array[MapLayerData]:
@@ -60,7 +61,6 @@ signal changeEditMode(newMode: bool)
 signal changeTravelRadiusSettings()
 
 func _ready() -> void:
-	#TODO find which directories have maps, load them, set first-priority map as current
 	var maps_dir:DirAccess = DirAccess.open("res://data/maps/")
 	for mapDir in maps_dir.get_directories():
 		print(mapDir)
