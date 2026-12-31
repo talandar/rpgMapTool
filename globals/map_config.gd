@@ -7,8 +7,7 @@ var currentMap: MapData
 
 
 func getMarkers() -> Array[MapIcon]:
-	#TODO
-	return currentMap.icons
+	return currentMap.markers.map(MapIcon.fromDef)
 
 func getLayers() -> Array[MapLayerData]:
 	return currentMap.layers
@@ -61,12 +60,26 @@ signal changeEditMode(newMode: bool)
 signal changeTravelRadiusSettings()
 
 func _ready() -> void:
+	
+	#Setup marker definitions (name->image mappings, etc)
+	var markerData = preload("res://data/MarkerDefs.csv")
+	for markerRecord in markerData.records:
+		if markerRecord["Marker Type Name"]:
+			var def: MarkerDefinition = MarkerDefinition.new()
+			def.icon = load("res://assets/map_icons/%s" % markerRecord["marker icon"])
+			def.typeName = markerRecord["Marker Type Name"]
+			mapMarkerTypes.append(def)
+			mapMarkerNameTypeDict[def.typeName] = def
+			
+	#load maps
 	var maps_dir:DirAccess = DirAccess.open("res://data/maps/")
 	for mapDir in maps_dir.get_directories():
 		print(mapDir)
 		var map: MapData = _loadMap("res://data/maps/%s" %mapDir)
 		loadedMaps.append(map)
 	print("loaded %s maps!" % loadedMaps.size())
+	
+	#get the lowest priority map to show (maps closer to 0 show earlier)
 	loadedMaps.sort_custom(func(a: MapData,b: MapData): return a.priority < b.priority)
 	currentMap = loadedMaps[0]
 	
@@ -87,14 +100,14 @@ func _loadMap(resourceDirectory: String) -> MapData:
 	
 	outputData.mapPixelsX = int(outputData.baseMapTexture.get_size().x)
 	outputData.mapPixelsY = int(outputData.baseMapTexture.get_size().y)
-	
-	var markerData = preload("res://data/MarkerDefs.csv")
-	
-	for markerRecord in markerData.records:
-		if markerRecord["Marker Type Name"]:
-			var def: MarkerDefinition = MarkerDefinition.new()
-			def.icon = load("res://assets/map_icons/%s" % markerRecord["marker icon"])
-			def.typeName = markerRecord["Marker Type Name"]
-			mapMarkerTypes.append(def)
-			mapMarkerNameTypeDict[def.typeName] = def
 	return outputData
+	
+func saveCurrentMap():
+	var outputDict: Dictionary = currentMap.to_dict()
+	print(outputDict)
+	var outputText = JSON.stringify(outputDict,"    ")
+	var data_file: FileAccess = FileAccess.open("%s/map_data.json" % currentMap.sourceDirectory, FileAccess.WRITE)
+	data_file.store_string(outputText)
+	data_file.flush()
+	data_file.close()
+	print("breakpoint")

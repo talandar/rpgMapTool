@@ -2,6 +2,8 @@ class_name MapIcon extends TextureButton
 
 static var _scene: PackedScene = preload("res://map_icon.tscn")
 
+var sourceDef: MapMarkerData
+
 @export var type: String:
 	set(value):
 		type = value
@@ -57,9 +59,9 @@ var _buttonTex: Texture2D:
 			linkDestEditLine.text = linkDest
 			linkDestEditLine.caret_column = oldCaretPos
 
-@export var minZoomVisizble: float:
+@export var minZoomVisible: float:
 	set(value):
-		minZoomVisizble = value
+		minZoomVisible = value
 		if is_node_ready():
 			minZoomSpin.value = value
 
@@ -90,7 +92,7 @@ var _buttonTex: Texture2D:
 
 @onready var deleteEnableToggle: CheckButton = %EnableDeleteToggle
 @onready var deleteButton: Button = %DeleteButton
-#and so on
+#end controls
 
 signal popupOpened(mapIcon: MapIcon)
 signal deleteMe(mapIcon: MapIcon)
@@ -99,12 +101,30 @@ const icon_center: Vector2 = Vector2(15, 15)
 
 static func fromDef(definition:MapMarkerData)->MapIcon:
 	var marker: MapIcon = _scene.instantiate()
-	
-	#TODO finish icon init
+	marker.sourceDef = definition
 	marker.type = definition.type
 	marker.markerName = definition.label
-	
+	marker.description = definition.description
+	marker.linkDest = definition.linkDest
+	marker.linkText = definition.linkText
+	marker.minZoomVisible = definition.minZoomVisible
+	marker.maxZoomVisible = definition.maxZoomVisible
+	marker.position = Vector2(definition.position_x, definition.position_y)
 	return marker
+	
+func updateDefinition():
+	if not sourceDef:
+		sourceDef = MapMarkerData.new()
+		MapConfig.currentMap.markers.append(sourceDef)
+	sourceDef.type = type
+	sourceDef.label = markerName
+	sourceDef.description = description
+	sourceDef.linkText = linkText
+	sourceDef.linkDest = linkDest
+	sourceDef.minZoomVisible = minZoomVisible
+	sourceDef.maxZoomVisible = maxZoomVisible
+	sourceDef.position_x = position.x
+	sourceDef.position_y = position.y
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -136,8 +156,8 @@ func _ready() -> void:
 	
 	minZoomSpin.max_value = MapConfig.getMaxZoom()
 	minZoomSpin.min_value = MapConfig.getMinZoom()
-	minZoomSpin.value = minZoomVisizble
-	minZoomSpin.value_changed.connect(func(newMin): minZoomVisizble = newMin)
+	minZoomSpin.value = minZoomVisible
+	minZoomSpin.value_changed.connect(func(newMin): minZoomVisible = newMin)
 	
 	for inputType: MarkerDefinition in MapConfig.mapMarkerTypes:
 		typeDropdown.add_icon_item(inputType.icon, inputType.typeName)
@@ -153,30 +173,6 @@ func updateDropdownItem():
 			if typeDropdown.get_item_text(idx) == type:
 				typeDropdown.select(idx)
 				return
-
-func from_dict(data: Dictionary):
-	markerName = data.get("label","UNKNOWN")
-	description = data.get("description","")
-	linkDest = data.get("link_dest","")
-	linkText = data.get("link_text","")
-	minZoomVisizble = data.get("min_zoom", 0)
-	maxZoomVisible = data.get("max_zoom",99999999)
-	position = Vector2(data.get("location_x", 0), data.get("location_y", 0))
-	type = data.get("type")
-	
-func to_dict() -> Dictionary:
-	var dict: Dictionary = {
-		"type": type,
-		"location_x": position.x,
-		"location_y": position.y,
-		"label": markerName,
-		"description": description,
-		"link_text": linkText,
-		"link_dest": linkDest,
-		"min_zoom": minZoomVisizble,
-		"max_zoom": maxZoomVisible,
-	}
-	return dict
 
 func _on_pressed() -> void:
 	linkButton.visible = linkDest.length()>0
@@ -203,7 +199,7 @@ func _changeEditMode(canEdit: bool):
 	
 const COMPARE_EPSILON = 0.000001
 func zoom_changed(newZoom: float):
-	visible = editPanel.visible or MapConfig.ignoreIconZoomRestrictions or ((newZoom >= minZoomVisizble - COMPARE_EPSILON) and (newZoom <= maxZoomVisible + COMPARE_EPSILON))
+	visible = editPanel.visible or MapConfig.ignoreIconZoomRestrictions or ((newZoom >= minZoomVisible - COMPARE_EPSILON) and (newZoom <= maxZoomVisible + COMPARE_EPSILON))
 
 
 func _on_type_option_item_selected(index: int) -> void:

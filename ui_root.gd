@@ -105,6 +105,7 @@ func unload_map():
 		marker_entry.popupOpened.disconnect(_on_popup_clicked)
 		marker_entry.deleteMe.disconnect(_on_delete_marker)
 		mapMarkersContainer.remove_child(marker_entry)
+		marker_entry.queue_free()
 	markers.clear()
 
 func load_map():
@@ -130,13 +131,14 @@ func load_map():
 			layerToggleContainer.add_child(checkButton)
 		texRect.visible = layerData.defaultVisible
 		
-		for marker_entry: MapIcon in MapConfig.getMarkers():
-			markers.append(marker_entry)
-			marker_entry.popupOpened.connect(_on_popup_clicked)
-			marker_entry.deleteMe.connect(_on_delete_marker)
-			marker_entry.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
-			marker_entry.zoom_changed(camera.zoom_level)
-			mapMarkersContainer.add_child(marker_entry)
+	for marker_entry: MapIcon in MapConfig.getMarkers():
+		markers.append(marker_entry)
+		mapMarkersContainer.add_child(marker_entry)
+		marker_entry.popupOpened.connect(_on_popup_clicked)
+		marker_entry.deleteMe.connect(_on_delete_marker)
+		marker_entry.scale = Vector2(1/camera.zoom_level, 1/camera.zoom_level)
+		marker_entry.zoom_changed(camera.zoom_level)
+			
 	
 func centerMap():
 	#TODO make this center for reals
@@ -157,7 +159,9 @@ func _clearMap():
 
 
 func _on_save_button_pressed() -> void:
-	pass #TODO
+	for icon: MapIcon in markers:
+		icon.updateDefinition()
+	MapConfig.saveCurrentMap()
 
 
 func _on_load_button_pressed() -> void:

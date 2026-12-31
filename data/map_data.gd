@@ -13,18 +13,18 @@ var type: MAP_TYPE
 var layers: Array[MapLayerData]
 var markers: Array[MapMarkerData]
 
+var sourceDirectory: String
+
 func from_dict(resourceDirectory: String, data_dict: Dictionary) -> void:
+	sourceDirectory = resourceDirectory
 	label = data_dict.get("name")
 	priority = data_dict.get("priority")
 	var data_marker_entries: Array = data_dict.get("markers",[])
 	markers.clear()
 	for marker_entry: Dictionary in data_marker_entries:
-		#TODO this isn't right, confuses MapIcon and MapMarkerData
 		var markerData = MapMarkerData.new()
 		markerData.from_dict(marker_entry)
 		markers.append(markerData)
-		var marker: MapIcon = _new_marker()
-		marker.from_dict(marker_entry)
 	mapDistanceUnit = data_dict.get("mapDistanceUnit", "Miles")
 	type = MAP_TYPE.get(data_dict.get("type","FLAT"))
 
@@ -92,7 +92,7 @@ func _saveLayerData() -> Array[Dictionary]:
 
 func _new_marker() -> MapIcon:
 	var marker: MapIcon = mapIconScene.instantiate()
-	marker.minZoomVisizble = MapConfig.getMinZoom()
+	marker.minZoomVisible = MapConfig.getMinZoom()
 	marker.maxZoomVisible = MapConfig.getMaxZoom()
 	return marker
 
